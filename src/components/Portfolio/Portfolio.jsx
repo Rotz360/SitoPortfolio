@@ -4,7 +4,6 @@ import './Portfolio.css';
 // Import images
 import leilaImg from '../../assets/portfolio/Leila.jpg';
 import cloudsImg from '../../assets/portfolio/clouds.jpg';
-import ldrImg from '../../assets/portfolio/ldr.jpg';
 import cosiComodoImg from '../../assets/portfolio/cosiComodo.jpg';
 import dragonRigVideo from '../../assets/portfolio/Dragon_Rig.mp4';
 import berserkerImg from '../../assets/portfolio/berserker.png';
@@ -70,6 +69,41 @@ const projects = [
                 image: placeholderImg,
                 description: "Procedural tool for drawing and generating vines dynamically.",
                 detailedContent: [{ heading: "Vines Draw Logic", text: "Techniques used for real-time spline drawing and vine generation." }]
+            },
+            {
+                id: "pcg5",
+                title: "PCG Road Tool",
+                image: placeholderImg,
+                description: "Procedural spline-based road generation and terrain integration tool.",
+                detailedContent: [{ heading: "Road Tool Logic", text: "Details on spline-driven road mesh placement, blending, and roadside dressing." }]
+            },
+            {
+                id: "pcg6",
+                title: "PCG River Tool",
+                image: placeholderImg,
+                description: "Procedural river generator with bank scattering and spline flow.",
+                detailedContent: [{ heading: "River Tool Logic", text: "Techniques for spline-guided river paths, water materials, and shoreline props." }]
+            },
+            {
+                id: "pcg7",
+                title: "PCG Ivy Scatter Tool",
+                image: placeholderImg,
+                description: "Procedural tool for scattering ivy and climbing foliage across surfaces.",
+                detailedContent: [{ heading: "Ivy Scatter Logic", text: "Surface sampling and orientation rules for realistic climbing ivy growth." }]
+            },
+            {
+                id: "pcg8",
+                title: "PCG Dynamic Props Placement Tool",
+                image: placeholderImg,
+                description: "Context-aware procedural prop scattering for rapid environment dressing.",
+                detailedContent: [{ heading: "Dynamic Props Logic", text: "Rule-based placement, collision filtering, and variation controls for props." }]
+            },
+            {
+                id: "pcg9",
+                title: "PCG Ultimate Cables Tool",
+                image: placeholderImg,
+                description: "Procedural cable and wire generator with sag and attachment points.",
+                detailedContent: [{ heading: "Ultimate Cables Logic", text: "Spline catenary generation and automated instancing of hanging cables." }]
             }
         ]
     },
@@ -254,17 +288,17 @@ const projects = [
         modules: [
             {
                 id: "ht1",
-                title: "Vines HDA",
+                title: "Procedural Vines HDA",
                 image: placeholderImg,
                 description: "Houdini Digital Asset for generating procedural vines on static meshes.",
                 detailedContent: [{ heading: "Vines Logic", text: "Algorithm for climbing vines using shortest path and noise." }]
             },
             {
                 id: "ht2",
-                title: "Procedural Bridge HDA",
+                title: "Procedural Stone Bridge HDA",
                 image: placeholderImg,
-                description: "HDA for generating bridge variations along a curve.",
-                detailedContent: [{ heading: "Bridge HDA", text: "Breakdown of the Houdini Digital Asset for bridge generation." }]
+                description: "HDA for generating stone bridge variations along a curve.",
+                detailedContent: [{ heading: "Stone Bridge HDA", text: "Breakdown of the Houdini Digital Asset for procedural stone bridge generation." }]
             },
             {
                 id: "ht3",
@@ -279,15 +313,30 @@ const projects = [
                 image: placeholderImg,
                 description: "Vertex Animation Textures exported from Houdini to Unreal Engine.",
                 detailedContent: [{ heading: "VAT Setup", text: "Exporting fluid and cloth simulations using Vertex Animation Textures." }]
+            },
+            {
+                id: "ht5",
+                title: "Procedural Roots HDA",
+                image: placeholderImg,
+                description: "Houdini Digital Asset for generating procedural branching roots on terrain and meshes.",
+                detailedContent: [{ heading: "Roots Logic", text: "Procedural root growth adapting to surface geometry with organic branching and tapering." }]
             }
         ]
     },
     {
         id: 3,
-        title: "Clouds System",
+        title: "Weapons Customization System",
         category: "Technical Art",
         image: cloudsImg,
-        description: "Volumetric cloud rendering system for real-time environments."
+        description: "Prototype of a Weapon Scalability System for weapons customization for MMO"
+    },
+    {
+        id: 14,
+        title: "Profiling",
+        category: "Technical Art / Optimization",
+        image: placeholderImg,
+        description: "Performance profiling and optimization studies in Unreal Engine 5.",
+        technologies: ["Unreal Engine 5"]
     },
     {
         id: 4,
@@ -469,7 +518,8 @@ const projects = [
             {
                 text: "In the game at the end there are more than 20 fish to collect and a large map to explore to discover curiosities about the Marine Fauna."
             }
-        ]
+        ],
+        technologies: ["Unity", "C#", "VR"]
     },
     {
         id: 1,
@@ -512,6 +562,7 @@ const Portfolio = () => {
             {/* Overlay Component */}
             {selectedProject && (
                 <ProjectOverlay
+                    key={selectedProject.id}
                     project={selectedProject}
                     onClose={() => setSelectedProject(null)}
                 />

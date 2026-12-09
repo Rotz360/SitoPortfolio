@@ -12,15 +12,14 @@ const Hero = () => {
                         <h2 className="subtitle">Andrea Rottini</h2>
                         <h1 className="title">Technical<br />Artist</h1>
                         <p className="description">
-                            Driven by order, curiosity, and a relentless problem-solving mindset, I bridge the gap between creative vision and technical constraints in games and VFX.<br /><br />
-                            I specialize in Shader development, Houdini proceduralism, and deep game optimization.<br /><br />
-                            Rather than getting stuck on traditional programming paradigms, I focus on communication and out-of-the-box thinking.<br /><br />
-                            I love working side-by-side with Artists to build custom tools and shaders that speed up their workflow.<br /><br />
-                            I am constantly expanding my technical toolkit, my proactive approach to learning means I never walk away from a challenge, I quickly research, adapt, and implement new workflows to overcome any hurdle and keep the project moving forward.
+                            Technical Artist with 3+ years of experience developing real-time workflows and technical solutions for a stylized MMO in Unreal Engine 5.<br /><br />
+                            After spending 3 years as a 3D generalist working in the entertainment industry, I specialized as a technical artist creating Shader and artist-oriented tools creation, Houdini procedural workflows and rendering performance analysis and optimization.<br /><br />
+                            I have strong skills in communication and creative problem-solving, enabling me to approach challenges with innovative thinking.<br /><br />
+                            My technical toolkit is constantly expanding, my mindset brings me to never walk away from a challenge, researching and implementing new workflows to overcome any hurdle and keep the project moving forward.
                         </p>
                         <div className="cta-group">
                             <a href="#portfolio" className="btn btn-primary">View Portfolio</a>
-                            <a href="/Andrea_Rottini_CV.pdf" download target="_blank" rel="noreferrer" className="btn btn-secondary">Download CV</a>
+                            <a href="/Andrea_Rottini_CV.pdf" download="CV Andrea Rottini ENG.pdf" className="btn btn-secondary">Download CV</a>
                             <a href="#contact" className="btn btn-secondary">Contact</a>
                         </div>
                     </div>

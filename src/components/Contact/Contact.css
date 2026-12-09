@@ -33,9 +33,15 @@
     margin-bottom: 0.25rem;
 }
 
+.contact-info,
+.contact-form {
+    min-width: 0;
+}
+
 .info-item .value {
     font-size: 1.1rem;
     color: #fff;
+    overflow-wrap: anywhere;
 }
 
 .contact-form {

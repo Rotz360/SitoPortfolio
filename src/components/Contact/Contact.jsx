@@ -1,9 +1,16 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import './Contact.css';
 
 const Contact = () => {
     const [status, setStatus] = useState(''); // '', 'loading', 'success', 'error'
     const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+    const resetTimerRef = useRef(null);
+
+    useEffect(() => {
+        return () => {
+            if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
+        };
+    }, []);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -29,10 +36,11 @@ const Contact = () => {
 
             const result = await response.json();
 
-            if (result.success) {
+            if (response.ok && result.success) {
                 setStatus('success');
                 setFormData({ name: '', email: '', message: '' }); // reset form
-                setTimeout(() => setStatus(''), 5000); // clear success message after 5s
+                if (resetTimerRef.current) clearTimeout(resetTimerRef.current);
+                resetTimerRef.current = setTimeout(() => setStatus(''), 5000); // clear success message after 5s
             } else {
                 console.error("Error from Web3Forms:", result);
                 setStatus('error');

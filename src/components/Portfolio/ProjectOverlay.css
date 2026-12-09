@@ -22,6 +22,7 @@
     width: 100%;
     max-width: 900px;
     max-height: 90vh;
+    max-height: 90dvh;
     border-radius: 12px;
     border: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
@@ -70,6 +71,29 @@
     transform: rotate(90deg);
 }
 
+.back-btn {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    max-width: calc(100% - 85px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    background: rgba(0, 0, 0, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    z-index: 10;
+    font-size: 0.9rem;
+    transition: background var(--transition-fast);
+}
+
+.back-btn:hover {
+    background: rgba(0, 0, 0, 0.85);
+}
+
 .overlay-image {
     width: 100%;
     height: 400px;
@@ -87,6 +111,7 @@
     position: absolute;
     bottom: 20px;
     left: 30px;
+    max-width: calc(100% - 60px);
     background: rgba(0, 0, 0, 0.8);
     color: var(--accent-primary);
     padding: 5px 15px;
@@ -96,6 +121,7 @@
     text-transform: uppercase;
     letter-spacing: 0.05em;
     border: 1px solid var(--accent-primary);
+    overflow-wrap: break-word;
 }
 
 .overlay-details {
@@ -106,6 +132,7 @@
     font-size: 2.5rem;
     margin-bottom: 20px;
     color: #fff;
+    overflow-wrap: break-word;
 }
 
 .overlay-description {
@@ -144,17 +171,138 @@
     text-transform: uppercase;
 }
 
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+.module-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (hover: hover) {
+    .module-card:hover {
+        transform: translateY(-5px);
+    }
+}
+
+.module-card-image {
+    height: 140px;
+    overflow: hidden;
+}
+
+.module-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.module-card-body {
+    padding: 1rem;
+}
+
+.module-card-body h4 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.1rem;
+    color: #fff;
+}
+
+.module-card-body p {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.7;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.overlay-video-container {
+    margin: 2rem 0;
+    width: 100%;
+}
+
+.overlay-video-container.overlay-video-inline {
+    margin: 0 0 1rem 0;
+}
+
+.overlay-video-container iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+}
+
+.overlay-video-container video {
+    display: block;
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.content-images-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.content-image-item {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+}
+
+.content-image-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
 @media (max-width: 768px) {
+    .overlay-backdrop {
+        padding: 12px;
+    }
+
     .overlay-image {
-        height: 250px;
+        height: 220px;
+    }
+
+    .overlay-category {
+        left: 15px;
+        bottom: 15px;
+        max-width: calc(100% - 30px);
+        font-size: 0.75rem;
     }
 
     .overlay-details {
-        padding: 25px;
+        padding: 20px;
     }
 
     .overlay-title {
-        font-size: 1.8rem;
+        font-size: 1.65rem;
+    }
+
+    .overlay-description {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .content-images-grid {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -282,6 +430,23 @@
 }
 
 @media (max-width: 768px) {
+    .lightbox-backdrop {
+        padding: 1rem;
+    }
+
+    .lightbox-close {
+        top: 10px;
+        right: 10px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 3002;
+    }
+
     .lightbox-nav {
         font-size: 1.5rem;
         width: 40px;

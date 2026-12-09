@@ -17,7 +17,7 @@ const Layout = ({ children }) => {
     }, [isMenuOpen]);
 
     const toggleMenu = () => {
-        setIsMenuOpen(!isMenuOpen);
+        setIsMenuOpen((prev) => !prev);
     };
 
     const closeMenu = () => {
@@ -30,7 +30,7 @@ const Layout = ({ children }) => {
             <header className="header">
                 <div className="container header-content">
                     <div className="logo"></div>
-                    <button className="mobile-menu-btn" onClick={toggleMenu} aria-label="Toggle menu">
+                    <button className="mobile-menu-btn" onClick={toggleMenu} aria-label="Toggle menu" aria-expanded={isMenuOpen}>
                         <span className={`hamburger ${isMenuOpen ? 'open' : ''}`}></span>
                     </button>
                     <nav className={`nav ${isMenuOpen ? 'active' : ''}`}>

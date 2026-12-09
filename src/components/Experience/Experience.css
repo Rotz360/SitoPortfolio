@@ -72,10 +72,43 @@
 .timeline-content p {
     color: #ccc;
     font-size: 1rem;
+    white-space: pre-line;
+}
+
+.timeline-content h3 + p,
+.timeline-content h3 + .timeline-list {
+    margin-top: 0.75rem;
+}
+
+.timeline-list {
+    list-style: disc;
+    padding-left: 1.25rem;
+    color: #ccc;
+    font-size: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.timeline-list li {
+    white-space: pre-line;
+}
+
+.timeline-list li::marker {
+    color: var(--accent-primary);
 }
 
 @media (max-width: 768px) {
     .timeline {
-        padding-left: 20px;
+        padding-left: 8px;
+    }
+
+    .timeline::before {
+        left: 8px;
+    }
+
+    .timeline-item {
+        padding-left: 28px;
+        padding-bottom: 36px;
     }
 }
