@@ -6,12 +6,15 @@ const Layout = ({ children }) => {
 
     useEffect(() => {
         if (isMenuOpen) {
+            document.documentElement.classList.add('menu-open');
             document.body.classList.add('menu-open');
         } else {
+            document.documentElement.classList.remove('menu-open');
             document.body.classList.remove('menu-open');
         }
         
         return () => {
+            document.documentElement.classList.remove('menu-open');
             document.body.classList.remove('menu-open');
         };
     }, [isMenuOpen]);

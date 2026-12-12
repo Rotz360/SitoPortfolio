@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Plaintext NDA source files (only encrypted bundles in src/data/nda/ are committed)
+nda-content/

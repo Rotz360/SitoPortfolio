@@ -9,7 +9,7 @@ export const experienceData = [
         period: "2023 - Present",
         role: "Freelance 3D Generalist",
         bullets: [
-            "SELEX Anniversary Commercials - Così Comodo\n3D Dragon Modeling, Texturing, Rigging and Animation.",
+            "SELEX 2023 Anniversary Commercials - Così Comodo\n3D Stylized Dragon Modeling, Texturing, Rigging and Animation.",
             "Since 2025 I'm the Houdini and PCG Modules Teacher during the Game Environments Masterclass at Skyup Academy."
         ]
     },

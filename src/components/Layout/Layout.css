@@ -157,6 +157,7 @@
     font-size: 0.875rem;
 }
 
+html.menu-open,
 body.menu-open {
     overflow: hidden;
 }

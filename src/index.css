@@ -66,6 +66,13 @@ a {
   transition: var(--transition-fast);
 }
 
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
 ul {
   list-style: none;
 }

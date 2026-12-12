@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import './Portfolio.css';
+import { unlockNdaPayload } from '../../utils/ndaCrypto';
 
 // Import images
 import leilaImg from '../../assets/portfolio/Leila.jpg';
-import cloudsImg from '../../assets/portfolio/clouds.jpg';
+import weaponsCustomizationImg from '../../assets/portfolio/weapons_customization.jpg';
 import cosiComodoImg from '../../assets/portfolio/cosiComodo.jpg';
 import dragonRigVideo from '../../assets/portfolio/Dragon_Rig.mp4';
 import berserkerImg from '../../assets/portfolio/berserker.png';
@@ -17,8 +18,6 @@ import berserker06 from '../../assets/portfolio/Berserker/andrea-rottini-06.jpg'
 import aquariumImg from '../../assets/portfolio/aquarium.png';
 
 import coverLandscapePatchImg from '../../assets/portfolio/Cover_LandscapePatch.png';
-import landscapePatch1Img from '../../assets/portfolio/LandscapePatch1.png';
-import landscapePatch2Img from '../../assets/portfolio/LandscapePatch2.png';
 
 // Skyup LDR Images
 import skyupFrame1 from '../../assets/portfolio/Skyup/FrameScena_01_PostComp.jpg';
@@ -28,6 +27,16 @@ import skyupFrame5 from '../../assets/portfolio/Skyup/FrameScena_05_PostComp.jpg
 
 import orangeRobotVideo from '../../assets/portfolio/Skyup/ORANGE_ROBOT_COMPARISON.mp4';
 import ldrLogo from '../../assets/portfolio/Skyup/LDR_Logo.png';
+import profilingImg from '../../assets/portfolio/profiling.jpg';
+import vatDrivenImg from '../../assets/portfolio/vat_driven_animation.jpg';
+import armorShaderImg from '../../assets/portfolio/armor_shader.jpg';
+import levelDesignToolsImg from '../../assets/portfolio/level_design_tools.jpg';
+import pcgCoverImg from '../../assets/portfolio/pcg_cover.jpg';
+import pcgForestImg from '../../assets/portfolio/pcg_forest_generator.jpg';
+import validatorsImg1 from '../../assets/portfolio/Validators/validators_1.png';
+import houdiniToolsImg from '../../assets/portfolio/houdini_tools.png';
+import shaderStudiesImg from '../../assets/portfolio/shader_studies.jpg';
+import toolStudiesImg from '../../assets/portfolio/tool_studies.jpg';
 
 import ProjectOverlay from './ProjectOverlay';
 
@@ -38,14 +47,14 @@ const projects = [
         id: 10,
         title: "Procedural Content Generation (PCG)",
         category: "Technical Art / Tools",
-        image: placeholderImg,
+        image: pcgCoverImg,
         description: "Exploration of procedural content generation techniques in Unreal Engine 5.",
         technologies: ["Unreal Engine 5"],
         modules: [
             {
                 id: "pcg1",
                 title: "PCG Forest Generator",
-                image: placeholderImg,
+                image: pcgForestImg,
                 description: "PCG graph for spawning realistic forests with biome rules.",
                 detailedContent: [{ heading: "Forest Generator Logic", text: "Details on the PCG graph nodes used for tree placement and density control." }]
             },
@@ -111,7 +120,7 @@ const projects = [
         id: 11,
         title: "Shader Studies",
         category: "Technical Art / Shaders",
-        image: placeholderImg,
+        image: shaderStudiesImg,
         description: "Collection of advanced shaders and material studies",
         technologies: ["Unreal Engine 5"],
         modules: [
@@ -195,14 +204,15 @@ const projects = [
             {
                 id: "s12",
                 title: "Armor Shader",
-                image: placeholderImg,
-                description: "Metal and cloth shader optimized for character armor.",
-                detailedContent: [{ heading: "Armor Material", text: "Anisotropic highlights and detail normal mapping for armor." }]
+                image: armorShaderImg,
+                videoUrl: "https://youtu.be/pjqaE83wSMg",
+                description: "This shader study represents the idea of an invisible shield around the player.\nThis can be used as a passive ability or a temporary defense buff.\nTo achieve the pattern I created a simple hexagon tileable texture in Substance 3D Designer.\nThe main idea was to have a futuristic invisible shield around the player so I started creating a circle mask to partially hide the hexagons and use the texture itself as an animated alpha to create color variation during the time."
             },
             {
                 id: "s13",
                 title: "Fake Lighting Shader",
                 image: placeholderImg,
+                videoUrl: "https://youtu.be/uUUNInSl1Co",
                 description: "Stylized lighting model for non-photorealistic rendering.",
                 detailedContent: [{ heading: "Fake Lighting Math", text: "Custom lighting calculations using dot products and ramp textures." }]
             }
@@ -212,7 +222,7 @@ const projects = [
         id: 12,
         title: "Tool Studies",
         category: "Technical Art / Tools",
-        image: placeholderImg,
+        image: toolStudiesImg,
         description: "Custom editor tools and pipeline automation scripts.",
         technologies: ["Unreal Engine 5"],
         modules: [
@@ -226,16 +236,9 @@ const projects = [
             {
                 id: "ts2",
                 title: "Level Design Tools",
-                image: placeholderImg,
-                description: "Suite of editor utilities to speed up level blockouts.",
-                detailedContent: [{ heading: "Level Tools", text: "Overview of the snapping, aligning, and grouping tools created." }]
-            },
-            {
-                id: "ts3",
-                title: "Lake Tool",
-                image: placeholderImg,
-                description: "Water body generator with automatic shore detection.",
-                detailedContent: [{ heading: "Lake Tech", text: "Distance field usage for foam generation and shore blending." }]
+                image: levelDesignToolsImg,
+                description: "Level Design Toolset for Environment Blockout.",
+                ndaId: "level-design-tools"
             },
             {
                 id: "ts4",
@@ -247,34 +250,16 @@ const projects = [
             {
                 id: "ts5",
                 title: "Validators",
-                image: placeholderImg,
-                description: "Automated validation scripts to ensure asset compliance and naming conventions.",
-                detailedContent: [{ heading: "Asset Validation", text: "Python and Blueprint automated checks for the project repository." }]
+                image: validatorsImg1,
+                description: "Automated rulesets that check if the assets naming convention and texture resolution matches the project rules and standards.",
+                ndaId: "validators"
             },
             {
                 id: "ts6",
-                title: "Landscape Patch Tool",
+                title: "Landscape Patch Tools",
                 image: coverLandscapePatchImg,
-                videoUrl: "https://www.youtube.com/watch?v=epDsShR7Wgo",
                 description: "Editor tool for quickly modifying and patching landscape segments.",
-                detailedContent: [
-                    { heading: "HOW IT WORKS", text: "This is an editor tool to process heightmap data and alpha masks to blend the patch seamlessly with the existing terrain." },
-                    { text: "Drag and Drop it in the Level, Select the Height Texture and adjust the Texture Patch Size and Height Texture Scale Max parameter to set the size of the patch and the strength of the height deformation." },
-                    { text: "Is also possible to change the Blend Mode to blend seamlessly multiple Landscape Patches Tools." },
-                    { text: "This is a non desctructive workflow useful for world building and easily change the look of a landscape." },
-                    { text: "The Landscape Material adapts to the deformation and also do the PCG, the Landscape grass and the RVT." }
-                ],
-                gallery: [
-                    landscapePatch1Img,
-                    landscapePatch2Img
-                ]
-            },
-            {
-                id: "ts7",
-                title: "Destructibles",
-                image: placeholderImg,
-                description: "Setup and optimization for destructible assets.",
-                detailedContent: [{ heading: "Destructible Workflow", text: "Chaos destruction setup and debris optimization." }]
+                ndaId: "landscape-patch-tools"
             }
         ]
     },
@@ -282,7 +267,7 @@ const projects = [
         id: 13,
         title: "Houdini Tools",
         category: "Technical Art / Procedural",
-        image: placeholderImg,
+        image: houdiniToolsImg,
         description: "Procedural assets and tools created with SideFX Houdini.",
         technologies: ["Houdini", "Unreal Engine 5"],
         modules: [
@@ -310,7 +295,7 @@ const projects = [
             {
                 id: "ht4",
                 title: "VAT Driven Animation",
-                image: placeholderImg,
+                image: vatDrivenImg,
                 description: "Vertex Animation Textures exported from Houdini to Unreal Engine.",
                 detailedContent: [{ heading: "VAT Setup", text: "Exporting fluid and cloth simulations using Vertex Animation Textures." }]
             },
@@ -327,14 +312,15 @@ const projects = [
         id: 3,
         title: "Weapons Customization System",
         category: "Technical Art",
-        image: cloudsImg,
-        description: "Prototype of a Weapon Scalability System for weapons customization for MMO"
+        image: weaponsCustomizationImg,
+        description: "Prototype of a Weapon Scalability System for weapons customization for MMO",
+        ndaId: "weapons-customization"
     },
     {
         id: 14,
         title: "Profiling",
         category: "Technical Art / Optimization",
-        image: placeholderImg,
+        image: profilingImg,
         description: "Performance profiling and optimization studies in Unreal Engine 5.",
         technologies: ["Unreal Engine 5"]
     },
@@ -392,15 +378,15 @@ const projects = [
     },
     {
         id: 5,
-        title: "Cosi Comodo",
+        title: "Cosi Comodo Commercials",
         category: "Commercial",
         image: cosiComodoImg,
-        description: "Commercial project involving 3D design and compositing.",
+        description: "3D Modeling, Texturing, Rigging and Animation of a Stylized Dragon",
         videoUrl: "https://www.youtube.com/watch?v=GeFaYmulDzM",
         detailedContent: [
             {
                 heading: "COSI COMODO COMMERCIAL",
-                text: "This is my first freelance work. The contact of the client was given to me by Mauro Baldissera, the Skyup Academy Director and Teacher."
+                text: "This was my first freelance work. The contact of the client was given to me by Mauro Baldissera, the Skyup Academy Director and Teacher."
             },
             {
                 text: "My job was to Model, Texture, Rig and Animate 2 shots of a Toon Dragon talking about a Home Delivery Supermarket App."
@@ -534,6 +520,26 @@ const projects = [
 
 const Portfolio = () => {
     const [selectedProject, setSelectedProject] = useState(null);
+    const [unlockedNdaMap, setUnlockedNdaMap] = useState({});
+    const [ndaSessionPassword, setNdaSessionPassword] = useState(() => {
+        try {
+            return sessionStorage.getItem('nda_session_pw') || '';
+        } catch {
+            return '';
+        }
+    });
+
+    const handleUnlockNda = useCallback(async (ndaId, password) => {
+        const decrypted = await unlockNdaPayload(ndaId, password);
+        setUnlockedNdaMap((prev) => ({ ...prev, [ndaId]: decrypted }));
+        setNdaSessionPassword(password);
+        try {
+            sessionStorage.setItem('nda_session_pw', password);
+        } catch {
+            // Ignore storage restrictions in private browsing
+        }
+        return decrypted;
+    }, []);
 
     return (
         <section id="portfolio" className="portfolio-section">
@@ -565,6 +571,9 @@ const Portfolio = () => {
                     key={selectedProject.id}
                     project={selectedProject}
                     onClose={() => setSelectedProject(null)}
+                    unlockedNdaMap={unlockedNdaMap}
+                    ndaSessionPassword={ndaSessionPassword}
+                    onUnlockNda={handleUnlockNda}
                 />
             )}
         </section>
