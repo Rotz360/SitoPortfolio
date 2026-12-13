@@ -4,7 +4,7 @@ import { unlockNdaPayload } from '../../utils/ndaCrypto';
 
 // Import images
 import leilaImg from '../../assets/portfolio/Leila.jpg';
-import weaponsCustomizationImg from '../../assets/portfolio/weapons_customization.jpg';
+import weaponsCustomizationImg from '../../assets/portfolio/weapons_customization.png';
 import cosiComodoImg from '../../assets/portfolio/cosiComodo.jpg';
 import dragonRigVideo from '../../assets/portfolio/Dragon_Rig.mp4';
 import berserkerImg from '../../assets/portfolio/berserker.png';
@@ -27,16 +27,30 @@ import skyupFrame5 from '../../assets/portfolio/Skyup/FrameScena_05_PostComp.jpg
 
 import orangeRobotVideo from '../../assets/portfolio/Skyup/ORANGE_ROBOT_COMPARISON.mp4';
 import ldrLogo from '../../assets/portfolio/Skyup/LDR_Logo.png';
-import profilingImg from '../../assets/portfolio/profiling.jpg';
-import vatDrivenImg from '../../assets/portfolio/vat_driven_animation.jpg';
-import armorShaderImg from '../../assets/portfolio/armor_shader.jpg';
-import levelDesignToolsImg from '../../assets/portfolio/level_design_tools.jpg';
-import pcgCoverImg from '../../assets/portfolio/pcg_cover.jpg';
-import pcgForestImg from '../../assets/portfolio/pcg_forest_generator.jpg';
+import profilingImg from '../../assets/portfolio/profiling.png';
+import vatDrivenImg from '../../assets/portfolio/vat_driven_animation.png';
+import armorShaderImg from '../../assets/portfolio/armor_shader.png';
+import levelDesignToolsImg from '../../assets/portfolio/level_design_tools.png';
+import pcgCoverImg from '../../assets/portfolio/pcg_cover.png';
+import pcgForestImg from '../../assets/portfolio/pcg_forest_generator.png';
 import validatorsImg1 from '../../assets/portfolio/Validators/validators_1.png';
 import houdiniToolsImg from '../../assets/portfolio/houdini_tools.png';
 import shaderStudiesImg from '../../assets/portfolio/shader_studies.jpg';
 import toolStudiesImg from '../../assets/portfolio/tool_studies.jpg';
+import texelDensityImg from '../../assets/portfolio/texel_density_tool.png';
+import profilingImg1 from '../../assets/portfolio/Profiling/img1.png';
+import profilingImg2 from '../../assets/portfolio/Profiling/img2.png';
+import profilingImg3 from '../../assets/portfolio/Profiling/img3.png';
+import profilingImg4 from '../../assets/portfolio/Profiling/img4.png';
+import profilingImg5 from '../../assets/portfolio/Profiling/img5.png';
+import profilingImg6 from '../../assets/portfolio/Profiling/img6.png';
+import profilingImg7 from '../../assets/portfolio/Profiling/img7.png';
+import profilingImg8 from '../../assets/portfolio/Profiling/img8.png';
+import profilingImg9 from '../../assets/portfolio/Profiling/img9.png';
+import profilingImg10 from '../../assets/portfolio/Profiling/img10.png';
+import profilingImg11 from '../../assets/portfolio/Profiling/img11.png';
+import profilingImg12 from '../../assets/portfolio/Profiling/img12.png';
+import profilingImg13 from '../../assets/portfolio/Profiling/img13.png';
 
 import ProjectOverlay from './ProjectOverlay';
 
@@ -243,7 +257,7 @@ const projects = [
             {
                 id: "ts4",
                 title: "Texel Density Checker Tool",
-                image: placeholderImg,
+                image: texelDensityImg,
                 description: "Editor utility tool to visualize and normalize texel density across static meshes.",
                 detailedContent: [{ heading: "Texel Density Visualizer", text: "Custom editor mode for checking texture resolution scaling." }]
             },
@@ -321,7 +335,22 @@ const projects = [
         title: "Profiling",
         category: "Technical Art / Optimization",
         image: profilingImg,
-        description: "Performance profiling and optimization studies in Unreal Engine 5.",
+        description: "Profiling and Optimization of an Unreal Engine realtime scene. In collaboration with the Environment and Lighting Artist Andrea Zanchetta.",
+        gallery: [
+            profilingImg1,
+            profilingImg2,
+            profilingImg3,
+            profilingImg4,
+            profilingImg5,
+            profilingImg6,
+            profilingImg7,
+            profilingImg8,
+            profilingImg9,
+            profilingImg10,
+            profilingImg11,
+            profilingImg12,
+            profilingImg13
+        ],
         technologies: ["Unreal Engine 5"]
     },
     {
