@@ -176,6 +176,21 @@ const ProjectOverlay = ({ project, onClose, unlockedNdaMap = {}, ndaSessionPassw
         </div>
     );
 
+    const renderVideoBlock = (src, isInline = false) => (
+        <div className={`overlay-video-container${isInline ? ' overlay-video-inline' : ''}`}>
+            {(src.includes('youtube.com') || src.includes('youtu.be')) ? (
+                <iframe
+                    src={getYouTubeEmbedUrl(src)}
+                    title="YouTube video player"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                ></iframe>
+            ) : (
+                <video src={src} controls />
+            )}
+        </div>
+    );
+
     return (
         <div className="overlay-backdrop" onClick={onClose}>
             <div ref={overlayContentRef} className="overlay-content" onClick={(e) => e.stopPropagation()}>
@@ -195,6 +210,7 @@ const ProjectOverlay = ({ project, onClose, unlockedNdaMap = {}, ndaSessionPassw
                 <div className="overlay-details">
                     <h2 className="overlay-title">{displayData.title}</h2>
                     <div className="overlay-description">
+                        {!isNdaLocked && displayData.topVideoUrl && renderVideoBlock(displayData.topVideoUrl)}
                         <p>{displayData.description}</p>
 
                         {/* Module Grid - Only show if NO active module and project HAS modules */}
@@ -256,39 +272,14 @@ const ProjectOverlay = ({ project, onClose, unlockedNdaMap = {}, ndaSessionPassw
                             </div>
                         ) : (
                             <>
-                                {displayData.videoUrl && (
-                                    <div className="overlay-video-container">
-                                        <iframe
-                                            src={getYouTubeEmbedUrl(displayData.videoUrl)}
-                                            title="YouTube video player"
-                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                            allowFullScreen
-                                        ></iframe>
-                                    </div>
-                                )}
+                                {displayData.videoUrl && renderVideoBlock(displayData.videoUrl)}
 
                                 {/* Render detailed content if available */}
                                 {displayData.detailedContent && displayData.detailedContent.map((section, index) => (
                                     <div key={index} className="extended-text-section">
                                         {section.heading && <h3 className="overlay-subtitle">{section.heading}</h3>}
 
-                                        {section.video && (
-                                            <div className="overlay-video-container overlay-video-inline">
-                                                {(section.video.includes('youtube.com') || section.video.includes('youtu.be')) ? (
-                                                    <iframe
-                                                        src={getYouTubeEmbedUrl(section.video)}
-                                                        title="YouTube video player"
-                                                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                                        allowFullScreen
-                                                    ></iframe>
-                                                ) : (
-                                                    <video
-                                                        src={section.video}
-                                                        controls
-                                                    />
-                                                )}
-                                            </div>
-                                        )}
+                                        {section.video && renderVideoBlock(section.video, true)}
 
                                         {section.text && <p className="extended-text">{section.text}</p>}
 
@@ -350,23 +341,7 @@ const ProjectOverlay = ({ project, onClose, unlockedNdaMap = {}, ndaSessionPassw
                                 {/* Image Gallery Thumbnails - Moved to bottom */}
                                 {displayData.gallery && displayData.gallery.length > 0 && renderGalleryGrid(displayData.gallery, displayData.title)}
 
-                                {displayData.afterGalleryVideo && (
-                                    <div className="overlay-video-container">
-                                        {(displayData.afterGalleryVideo.includes('youtube.com') || displayData.afterGalleryVideo.includes('youtu.be')) ? (
-                                            <iframe
-                                                src={getYouTubeEmbedUrl(displayData.afterGalleryVideo)}
-                                                title="YouTube video player"
-                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                                allowFullScreen
-                                            ></iframe>
-                                        ) : (
-                                            <video
-                                                src={displayData.afterGalleryVideo}
-                                                controls
-                                            />
-                                        )}
-                                    </div>
-                                )}
+                                {displayData.afterGalleryVideo && renderVideoBlock(displayData.afterGalleryVideo)}
 
                                 {technologies && technologies.length > 0 && (
                                     <div className="overlay-tags">

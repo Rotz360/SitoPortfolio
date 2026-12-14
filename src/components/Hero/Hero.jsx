@@ -31,10 +31,10 @@ const Hero = () => {
                 <div className="container hero-demo-reel">
                     <div className="video-container">
                         {/* Sostituisci l'URL qui sotto con il tuo link di YouTube reale */}
-                        <iframe 
-                            src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                        <iframe
+                            src="https://www.youtube.com/embed/dQw4w9WgXcQ"
                             title="Demo Reel"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                             allowFullScreen>
                         </iframe>
                     </div>

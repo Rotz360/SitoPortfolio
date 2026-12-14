@@ -51,6 +51,43 @@ import profilingImg10 from '../../assets/portfolio/Profiling/img10.png';
 import profilingImg11 from '../../assets/portfolio/Profiling/img11.png';
 import profilingImg12 from '../../assets/portfolio/Profiling/img12.png';
 import profilingImg13 from '../../assets/portfolio/Profiling/img13.png';
+import vatHoudini1 from '../../assets/portfolio/VAT/houdini/2026-11-01_16h45_16.png';
+import vatHoudini2 from '../../assets/portfolio/VAT/houdini/2026-11-01_16h46_01.png';
+import vatHoudini3 from '../../assets/portfolio/VAT/houdini/2026-11-01_16h46_31.png';
+import vatHoudini4 from '../../assets/portfolio/VAT/houdini/2026-11-01_16h47_03.png';
+import vatHoudini5 from '../../assets/portfolio/VAT/houdini/2026-11-01_16h48_24.png';
+import vatUnreal1 from '../../assets/portfolio/VAT/unreal/2026-10-21_22h31_05.png';
+import vatUnreal2 from '../../assets/portfolio/VAT/unreal/2026-10-21_22h43_46.png';
+import vatUnreal3 from '../../assets/portfolio/VAT/unreal/blueprint.png';
+import vatUnreal4 from '../../assets/portfolio/VAT/unreal/material.png';
+import vatUnreal5 from '../../assets/portfolio/VAT/unreal/final1.png';
+import vatUnreal6 from '../../assets/portfolio/VAT/unreal/final2.png';
+import copsCover from '../../assets/portfolio/COPsTextureSplit/Cover.png';
+import copsImg1 from '../../assets/portfolio/COPsTextureSplit/2026-12-12_18h46_31.png';
+import copsImg2 from '../../assets/portfolio/COPsTextureSplit/2026-12-12_18h47_35.png';
+import copsImg3 from '../../assets/portfolio/COPsTextureSplit/2026-12-12_18h47_42.png';
+import copsImg4 from '../../assets/portfolio/COPsTextureSplit/2026-12-12_18h47_50.png';
+import copsImg5 from '../../assets/portfolio/COPsTextureSplit/2026-12-14_21h04_31.png';
+import copsCloudA from '../../assets/portfolio/COPsTextureSplit/clouds/Cloud A.png';
+import copsCloudATest from '../../assets/portfolio/COPsTextureSplit/clouds/CLOUD A Test.png';
+import copsCloudB from '../../assets/portfolio/COPsTextureSplit/clouds/Cloud B.png';
+import copsCloudBTest from '../../assets/portfolio/COPsTextureSplit/clouds/CLOUD B Test.png';
+import copsCloudD from '../../assets/portfolio/COPsTextureSplit/clouds/Cloud D.png';
+import copsCloudDTest from '../../assets/portfolio/COPsTextureSplit/clouds/CLOUD D Test.png';
+import rootsImg1 from '../../assets/portfolio/RootToolHDA/2026-11-12_09h27_52.png';
+import rootsImg2 from '../../assets/portfolio/RootToolHDA/2026-11-17_09h44_39.png';
+import rootsImg3 from '../../assets/portfolio/RootToolHDA/2026-11-17_09h45_31.png';
+import rootsImg4 from '../../assets/portfolio/RootToolHDA/2026-11-17_11h23_46.png';
+import rootsHoudiniImg from '../../assets/portfolio/RootToolHDA/houdini.png';
+import rootsParamImg from '../../assets/portfolio/RootToolHDA/parametri.png';
+import rootsVar1 from '../../assets/portfolio/RootToolHDA/variations (1).png';
+import rootsVar2 from '../../assets/portfolio/RootToolHDA/variations (2).png';
+import rootsVar3 from '../../assets/portfolio/RootToolHDA/variations (3).png';
+import rootsVar4 from '../../assets/portfolio/RootToolHDA/variations (4).png';
+import rootsVar5 from '../../assets/portfolio/RootToolHDA/variations (5).png';
+import rootsVar6 from '../../assets/portfolio/RootToolHDA/variations (6).png';
+import rootsVar7 from '../../assets/portfolio/RootToolHDA/variations (7).png';
+import rootsVar8 from '../../assets/portfolio/RootToolHDA/variations (8).png';
 
 import ProjectOverlay from './ProjectOverlay';
 
@@ -67,7 +104,7 @@ const projects = [
         modules: [
             {
                 id: "pcg1",
-                title: "PCG Forest Generator",
+                title: "PCG Forest Tool",
                 image: pcgForestImg,
                 description: "PCG graph for spawning realistic forests with biome rules.",
                 detailedContent: [{ heading: "Forest Generator Logic", text: "Details on the PCG graph nodes used for tree placement and density control." }]
@@ -85,13 +122,6 @@ const projects = [
                 image: placeholderImg,
                 description: "System for efficient crop scattering on landscape layers.",
                 detailedContent: [{ heading: "Crops System", text: "Techniques for large-scale crop rendering and placement." }]
-            },
-            {
-                id: "pcg4",
-                title: "PCG Vines Draw Tool",
-                image: placeholderImg,
-                description: "Procedural tool for drawing and generating vines dynamically.",
-                detailedContent: [{ heading: "Vines Draw Logic", text: "Techniques used for real-time spline drawing and vine generation." }]
             },
             {
                 id: "pcg5",
@@ -165,13 +195,6 @@ const projects = [
                 image: placeholderImg,
                 description: "Optimized multi-purpose material for environmental props.",
                 detailedContent: [{ heading: "Props Shading", text: "Texture packing and customizable dirt parameters." }]
-            },
-            {
-                id: "s5",
-                title: "Corruption Shader",
-                image: placeholderImg,
-                description: "Procedural shader used to simulate dynamic spreading corruption.",
-                detailedContent: [{ heading: "Corruption Setup", text: "Distance fields and noise parameters for the spread effect." }]
             },
             {
                 id: "s6",
@@ -258,8 +281,8 @@ const projects = [
                 id: "ts4",
                 title: "Texel Density Checker Tool",
                 image: texelDensityImg,
-                description: "Editor utility tool to visualize and normalize texel density across static meshes.",
-                detailedContent: [{ heading: "Texel Density Visualizer", text: "Custom editor mode for checking texture resolution scaling." }]
+                description: "Editor Utility Widget to check if texel density is correct within multiple assets.",
+                ndaId: "texel-density-tool"
             },
             {
                 id: "ts5",
@@ -302,23 +325,52 @@ const projects = [
             {
                 id: "ht3",
                 title: "COPs Texture Split",
-                image: placeholderImg,
-                description: "Houdini Composite Operators (COPs) setup for channel packing and texture splitting.",
-                detailedContent: [{ heading: "Texture Packing Engine", text: "Automated extraction and merging of RGB mask channels." }]
+                image: copsCover,
+                description: "Houdini COPs setup to rework texture channels to adapt clouds to SoStylized Clouds System.",
+                detailedContent: [
+                    { text: "I had to create this setup because of the precise requirements the SoStylized clouds material required for the clouds setup." },
+                    { gallery: [copsCloudATest, copsCloudA, copsCloudBTest, copsCloudB, copsCloudDTest, copsCloudD] },
+                    { text: "Once received the textures, import it in Houdini and automatically the RGBA channels will be split, reworked and packed again in a new textures with completely different channels.\nR --> Greyscale base color\nG --> Highlight\nB --> Flow animation\nA --> Alpha Mask\n\nThis was used to achieve a stylized look of the sky and was abandoned after switching to a more realistic game style." }
+                ],
+                gallery: [copsImg1, copsImg2, copsImg3, copsImg4, copsImg5]
             },
             {
                 id: "ht4",
                 title: "VAT Driven Animation",
                 image: vatDrivenImg,
-                description: "Vertex Animation Textures exported from Houdini to Unreal Engine.",
-                detailedContent: [{ heading: "VAT Setup", text: "Exporting fluid and cloth simulations using Vertex Animation Textures." }]
+                topVideoUrl: "https://youtu.be/a1pu6OaaIZ8",
+                description: "Houdini VAT-driven RBD destruction for a reverse-repair system",
+                detailedContent: [
+                    { text: "This is the setup for a system called Time Corruption which core gameplay idea is to repair objects with magic when shooting at them. The reverse animation must be visible and to achieve the visual look I used a VAT driven animation in Houdini.\n\nThe setup in Houdini is quite simple, the fracture is made with a RBD Material Fracture and the animation driven by a RBD Bullet Solver to apply some different forces to apply variations for each broken piece required.\n\nVAT Animations can't have collisions connected to each piece, so the player can easily pass through it.\n\nIn the final part of the Houdini graph, I created the logic to create new collisions from the final frame of the animation. This exported broken mesh is the initial state of the system." },
+                    { gallery: [vatHoudini2, vatHoudini3, vatHoudini4, vatHoudini5, vatHoudini1] },
+                    { video: "https://youtu.be/DO17XbjOWxc" },
+                    {
+                        heading: "THE WORKFLOW",
+                        text: "Initial State: The broken static mesh is placed in the level with collision enabled.\n\nTrigger: When the player interacts with the object (e.g., via the gun), the Blueprint swaps the static mesh for the VAT animated mesh (which has no collision).\n\nAnimation: The repair animation plays.\n\nFinal State: Once the animation finishes, the Blueprint swaps it back to a static mesh in its repaired state, with collision re-enabled."
+                    },
+                    { gallery: [vatUnreal1, vatUnreal2, vatUnreal3, vatUnreal4, vatUnreal5, vatUnreal6] }
+                ]
             },
             {
                 id: "ht5",
                 title: "Procedural Roots HDA",
-                image: placeholderImg,
-                description: "Houdini Digital Asset for generating procedural branching roots on terrain and meshes.",
-                detailedContent: [{ heading: "Roots Logic", text: "Procedural root growth adapting to surface geometry with organic branching and tapering." }]
+                image: rootsVar8,
+                description: "Creates procedural roots following object shape and cavities.",
+                detailedContent: [
+                    {
+                        text: "The main idea for this tool were the ancient temples of Cambodia, in particular Angkor Wat where the trees have taken over control of the ruins during the centuries.\n\nThe basic HDA setup starts from drawing a simple spline close to the objects where the roots are needed to grow.\nThese objects are converted in Houdini into VDBs where based on a point selection the rooth path is generated.\nThe starting point is the same for all the branches, then for each connected mesh are randomly calculated the endpoints where the secondary branches of the root may generate. The main paath of the root is always more thick than the secondary branches.\nAfter the roots splines are generated, I added some more parameters to have some noise variations and twisted roots.\n\nAt the end I added also the possibility to avoid some tagged obstacles on the roots path. The roots will avoid growing on these objects and will likely grow around their perimeter."
+                    },
+                    {
+                        gallery: [rootsImg1, rootsImg2, rootsImg3, rootsImg4, rootsHoudiniImg, rootsParamImg]
+                    },
+                    {
+                        heading: "Tool Parameters:",
+                        text: "• Roots Number: sets the number of primary branches\n• Secondary Roots Number: sets the number of secondary branches\n• Roots Seed: changes the seed of the roots\n• Roots Offset: changes roots layout (it works directly on geometry rather then the seed, at lower values (between 0 - 0.1) can produce more noticeable patterns)\n• Roots Radius: sets the start size of the whole root\n• Roots Length: sets the length of the generated roots\n• Roots Smoothness: sets how smooth the roots are\n• Roots Thickness: ramp to set how thick the root is from beginning to end. Create different points to have more thickness variation along the root length.\n• Roots Tolerance: sets the amount of the root following the mesh shape and cavities\n• Roots Noise Freq: sets how noisy the roots will be\n• Roots Noise Amount: sets the noise intensity\n• Enable Roots Twists: enables smaller roots that twist around bigger roots\n• Twisted Roots Radius: sets the start size of the twisted roots\n• Twisted Roots Length: sets the length of the twisted roots\n• Number of Twists: sets the number of twists the roots do\n• Twisted Roots Opening: ramp that sets how close the twisted roots are to the primary roots\n• Twisted Roots Thickness: ramp to set how thick the root is from beginning to end. Create different points to have more thickness variation along the root length\n\nThe roots will generate with a red material by default for better visualization."
+                    },
+                    {
+                        gallery: [rootsVar1, rootsVar2, rootsVar3, rootsVar4, rootsVar5, rootsVar6, rootsVar7, rootsVar8]
+                    }
+                ]
             }
         ]
     },
