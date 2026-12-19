@@ -17,7 +17,19 @@ const getYouTubeEmbedUrl = (videoUrl) => {
     }
 };
 
-const ProjectOverlay = ({ project, onClose, unlockedNdaMap = {}, ndaSessionPassword = '', onUnlockNda }) => {
+const ProjectOverlay = ({
+    project,
+    activeModule = null,
+    onSelectModule,
+    lightbox = null,
+    onOpenLightbox,
+    onUpdateLightbox,
+    onCloseLightbox,
+    onClose,
+    unlockedNdaMap = {},
+    ndaSessionPassword = '',
+    onUnlockNda
+}) => {
     // Lock viewport scroll (both html and body) when modal is open and prevent layout shift
     useEffect(() => {
         const html = document.documentElement;
@@ -42,16 +54,15 @@ const ProjectOverlay = ({ project, onClose, unlockedNdaMap = {}, ndaSessionPassw
 
     const overlayContentRef = useRef(null);
     const folderScrollRef = useRef(0);
-    const [lightbox, setLightbox] = useState(null); // { images, index } | { src }
-    const [activeModule, setActiveModule] = useState(null);
-    const [ndaPassword, setNdaPassword] = useState('');
-    const [ndaError, setNdaError] = useState('');
+    const [ndaForm, setNdaForm] = useState({ id: null, password: '', error: '' });
     const [isUnlocking, setIsUnlocking] = useState(false);
     const [failedAutoUnlockId, setFailedAutoUnlockId] = useState(null);
 
     // Determine data to display (Main Project or Active Module)
     const rawDisplayData = activeModule || project;
     const activeNdaId = rawDisplayData?.ndaId;
+    const ndaPassword = ndaForm.id === activeNdaId ? ndaForm.password : '';
+    const ndaError = ndaForm.id === activeNdaId ? ndaForm.error : '';
     const unlockedPayload = activeNdaId ? unlockedNdaMap[activeNdaId] : null;
     const displayData = unlockedPayload ? { ...rawDisplayData, ...unlockedPayload } : rawDisplayData;
     const isNdaLocked = Boolean(activeNdaId && !unlockedPayload);
@@ -74,16 +85,19 @@ const ProjectOverlay = ({ project, onClose, unlockedNdaMap = {}, ndaSessionPassw
         e.preventDefault();
         if (!ndaPassword.trim() || !onUnlockNda) return;
         setIsUnlocking(true);
-        setNdaError('');
+        setNdaForm({ id: activeNdaId, password: ndaPassword, error: '' });
         try {
             await onUnlockNda(activeNdaId, ndaPassword);
-            setNdaPassword('');
+            setNdaForm({ id: activeNdaId, password: '', error: '' });
         } catch (err) {
-            if (err?.message?.includes('secure context')) {
-                setNdaError(err.message);
-            } else {
-                setNdaError('Incorrect password. Please try again.');
-            }
+            const errorMsg = err?.message?.includes('secure context')
+                ? err.message
+                : 'Incorrect password. Please try again.';
+            setNdaForm((prev) => ({
+                id: activeNdaId,
+                password: prev.id === activeNdaId ? prev.password : '',
+                error: errorMsg
+            }));
         } finally {
             setIsUnlocking(false);
         }
@@ -93,10 +107,8 @@ const ProjectOverlay = ({ project, onClose, unlockedNdaMap = {}, ndaSessionPassw
         if (module && overlayContentRef.current) {
             folderScrollRef.current = overlayContentRef.current.scrollTop;
         }
-        setActiveModule(module);
-        setNdaPassword('');
-        setNdaError('');
-    }, []);
+        onSelectModule?.(module);
+    }, [onSelectModule]);
 
     // Restore folder scroll position when returning from a module; start at top when opening a module
     useLayoutEffect(() => {
@@ -106,29 +118,29 @@ const ProjectOverlay = ({ project, onClose, unlockedNdaMap = {}, ndaSessionPassw
 
     const openLightbox = (content, galleryImages = displayData?.gallery) => {
         if (typeof content === 'number' && galleryImages?.length) {
-            setLightbox({ images: galleryImages, index: content });
+            onOpenLightbox?.({ images: galleryImages, index: content });
         } else if (typeof content === 'string') {
-            setLightbox({ src: content });
+            onOpenLightbox?.({ src: content });
         }
     };
 
     const closeLightbox = useCallback(() => {
-        setLightbox(null);
-    }, []);
+        onCloseLightbox?.();
+    }, [onCloseLightbox]);
 
     const nextImage = useCallback((e) => {
         e?.stopPropagation();
-        setLightbox((prev) =>
+        onUpdateLightbox?.((prev) =>
             prev?.images ? { ...prev, index: (prev.index + 1) % prev.images.length } : prev
         );
-    }, []);
+    }, [onUpdateLightbox]);
 
     const prevImage = useCallback((e) => {
         e?.stopPropagation();
-        setLightbox((prev) =>
+        onUpdateLightbox?.((prev) =>
             prev?.images ? { ...prev, index: (prev.index - 1 + prev.images.length) % prev.images.length } : prev
         );
-    }, []);
+    }, [onUpdateLightbox]);
 
     const isLightboxOpen = lightbox !== null;
     const isGalleryLightbox = Boolean(lightbox?.images);
@@ -254,7 +266,7 @@ const ProjectOverlay = ({ project, onClose, unlockedNdaMap = {}, ndaSessionPassw
                                             <input
                                                 type="password"
                                                 value={ndaPassword}
-                                                onChange={(e) => setNdaPassword(e.target.value)}
+                                                onChange={(e) => setNdaForm({ id: activeNdaId, password: e.target.value, error: ndaError })}
                                                 placeholder="Enter access password"
                                                 aria-label="NDA access password"
                                                 disabled={isUnlocking}
@@ -264,7 +276,14 @@ const ProjectOverlay = ({ project, onClose, unlockedNdaMap = {}, ndaSessionPassw
                                             </button>
                                         </form>
                                         {ndaError && <p className="nda-gate-error">{ndaError}</p>}
-                                        <a href="#contact" className="nda-request-link" onClick={onClose}>
+                                        <a
+                                            href="#contact"
+                                            className="nda-request-link"
+                                            onClick={(e) => {
+                                                e.preventDefault();
+                                                onClose({ scrollToContact: true });
+                                            }}
+                                        >
                                             Need access? Request the password via Contact
                                         </a>
                                     </>

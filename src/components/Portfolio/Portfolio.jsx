@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import './Portfolio.css';
 import { unlockNdaPayload } from '../../utils/ndaCrypto';
 
@@ -88,6 +88,40 @@ import rootsVar5 from '../../assets/portfolio/RootToolHDA/variations (5).png';
 import rootsVar6 from '../../assets/portfolio/RootToolHDA/variations (6).png';
 import rootsVar7 from '../../assets/portfolio/RootToolHDA/variations (7).png';
 import rootsVar8 from '../../assets/portfolio/RootToolHDA/variations (8).png';
+import fakeLightingCover from '../../assets/portfolio/FakeLightingShader/Cover.png';
+import fakeLightingImg1 from '../../assets/portfolio/FakeLightingShader/2024-10-05_17h05_26.png';
+import fakeLightingImg2 from '../../assets/portfolio/FakeLightingShader/2024-10-05_17h06_27.png';
+import fakeLightingImg3 from '../../assets/portfolio/FakeLightingShader/2026-12-15_21h34_35.png';
+import pcgCablesCover from '../../assets/portfolio/PCGUltimateCables/Cover.png';
+import pcgCablesImg1 from '../../assets/portfolio/PCGUltimateCables/2026-12-03_17h29_56.png';
+import pcgCablesImg2 from '../../assets/portfolio/PCGUltimateCables/2026-12-04_10h53_47.png';
+import pcgCablesImg3 from '../../assets/portfolio/PCGUltimateCables/2026-12-04_12h49_18.png';
+import pcgIvyCover from '../../assets/portfolio/PCGIvyScatter/Cover.png';
+import pcgIvyImg1 from '../../assets/portfolio/PCGIvyScatter/2026-12-19_15h53_09.png';
+import pcgIvyImg2 from '../../assets/portfolio/PCGIvyScatter/2026-12-19_15h55_21.png';
+import pcgIvyImg3 from '../../assets/portfolio/PCGIvyScatter/2026-12-19_15h57_06.png';
+import pcgIvyImg4 from '../../assets/portfolio/PCGIvyScatter/2026-12-19_16h20_19.png';
+import pcgIvyImg5 from '../../assets/portfolio/PCGIvyScatter/2026-12-19_16h20_33.png';
+import pcgRoadCover from '../../assets/portfolio/PCGRoadTool/Cover.png';
+import pcgRoadCover1 from '../../assets/portfolio/PCGRoadTool/Cover1.png';
+import pcgRoadImg1 from '../../assets/portfolio/PCGRoadTool/img (1).png';
+import pcgRoadImg2 from '../../assets/portfolio/PCGRoadTool/img (2).png';
+import pcgRoadImg3 from '../../assets/portfolio/PCGRoadTool/img (3).png';
+import pcgRoadImg4 from '../../assets/portfolio/PCGRoadTool/img (4).png';
+import pcgRoadImg5 from '../../assets/portfolio/PCGRoadTool/img (5).png';
+import pcgRoadParam1 from '../../assets/portfolio/PCGRoadTool/parameters (1).png';
+import pcgRoadParam2 from '../../assets/portfolio/PCGRoadTool/parameters (2).png';
+import pcgDynamicPropsCover from '../../assets/portfolio/PCGDynamicPropsPlacement/Cover.png';
+import pcgDynamicPropsSetupImg from '../../assets/portfolio/PCGDynamicPropsPlacement/2026-11-25_11h34_21.png';
+import pcgDynamicPropsTool1 from '../../assets/portfolio/PCGDynamicPropsPlacement/tool (1).png';
+import pcgDynamicPropsTool2 from '../../assets/portfolio/PCGDynamicPropsPlacement/tool (2).png';
+import pcgDynamicPropsTool3 from '../../assets/portfolio/PCGDynamicPropsPlacement/tool (3).png';
+import pcgDynamicPropsTool4 from '../../assets/portfolio/PCGDynamicPropsPlacement/tool (4).png';
+import pcgDynamicPropsTool5 from '../../assets/portfolio/PCGDynamicPropsPlacement/tool (5).png';
+import pcgDynamicPropsTool6 from '../../assets/portfolio/PCGDynamicPropsPlacement/tool (6).png';
+import pcgDynamicPropsSnap1 from '../../assets/portfolio/PCGDynamicPropsPlacement/snap (1).png';
+import pcgDynamicPropsSnap3 from '../../assets/portfolio/PCGDynamicPropsPlacement/snap (3).png';
+import pcgDynamicPropsSnap4 from '../../assets/portfolio/PCGDynamicPropsPlacement/snap (4).png';
 
 import ProjectOverlay from './ProjectOverlay';
 
@@ -126,9 +160,28 @@ const projects = [
             {
                 id: "pcg5",
                 title: "PCG Road Tool",
-                image: placeholderImg,
-                description: "Procedural spline-based road generation and terrain integration tool.",
-                detailedContent: [{ heading: "Road Tool Logic", text: "Details on spline-driven road mesh placement, blending, and roadside dressing." }]
+                image: pcgRoadCover1,
+                videoUrl: "https://youtu.be/9sh5nYpfqQk",
+                description: "PCG based tool to build roads.",
+                detailedContent: [
+                    {
+                        text: "The scope of this tool was to create something more handy and easier to use for Environment Artists. The road deforms the landscape using Landscape Patches and it is also possible to increase and decrease their number to better match the spline path.\nThe landscape patches automatically adapt to each spline segment and deform the landscape based on the height of the spline point.\nConnected to the Road BP there is a PCG Graph that generates points along the spline allowing the artists to spawn assets along the path.\nThe PCG Parameters are exposed in a Data Asset."
+                    },
+                    {
+                        gallery: [pcgRoadImg4, pcgRoadImg5, pcgRoadCover, pcgRoadImg1, pcgRoadImg2, pcgRoadImg3]
+                    },
+                    {
+                        heading: "Spawn Modes & Sides",
+                        text: "There are multiple ways to spawn assets by changing the Mode and Sides parameters:\n• Mode:\n\u00A0\u00A0\u00A0- Center: spawns the meshes in the middle of the road\n\u00A0\u00A0\u00A0- Borders: spawns the meshes in the borders of the road (see Sides)\n\u00A0\u00A0\u00A0- Continuous: spawns the meshes in the borders of the road reworking the spline to make it less noisy (good for fences or walls only)\n\n• Sides (only works if Mode is Borders):\n\u00A0\u00A0\u00A0- Mirror: spawns the same line of meshes on both banks\n\u00A0\u00A0\u00A0- Independent: spawns meshes on the borders one line independently from the other\n\u00A0\u00A0\u00A0- Right: spawns meshes only on the right side\n\u00A0\u00A0\u00A0- Left: spawns meshes only on the left side"
+                    },
+                    {
+                        gallery: [pcgRoadParam1, pcgRoadParam2]
+                    },
+                    {
+                        heading: "Group Parameter & RVT Stamps",
+                        text: "Then there are also other parameters to control the size and position of the spawned meshes and there is a possibility to create groups of assets to spawn multiple assets with the same setup using the Group Parameter:\n• Write here the name of the group the meshes spawned should be in.\n• Adding a name allows to spawn multiple meshes with the same setup and overlap them.\n• If a group is not assigned, the meshes spawn and density will be based on the Weight values.\n• When a group is created, all meshes in a group use settings of 1st entry and those will apply to all the group members.\n\nThere is also a parameter to write the mesh information to the RVT. The mesh will not spawn anymore, but its stamp will appear on the road acting like a decal to add variations on the road surface."
+                    }
+                ]
             },
             {
                 id: "pcg6",
@@ -140,23 +193,55 @@ const projects = [
             {
                 id: "pcg7",
                 title: "PCG Ivy Scatter Tool",
-                image: placeholderImg,
-                description: "Procedural tool for scattering ivy and climbing foliage across surfaces.",
-                detailedContent: [{ heading: "Ivy Scatter Logic", text: "Surface sampling and orientation rules for realistic climbing ivy growth." }]
+                image: pcgIvyCover,
+                videoUrl: "https://youtu.be/f6Yu2QpIhw4",
+                description: "Procedural tool for scattering ivy across surfaces.",
+                detailedContent: [
+                    {
+                        text: "This tool was really helpful for environment artists because it allows them to speed up the dressing of the environment with Ivy Meshes significantly.\nIt automatically detects the edges, slopes, and cavities of a group of meshes and dynamically generates the points where PCG spawns the proper ivy asset based on possible obstacles.\nAll mesh obstacle detection is handled inside a Blueprint whose class is PCGBlueprint Point Processor Simple Element, which allows creating custom Blueprint functions for PCG Graphs.\n\nThe Ivy Meshes are stored in a Data Table read by the PCG graph, which stores size, pivot point, and bounds information for every mesh inside the PCG Data so the Blueprint algorithm can decide which Ivy Mesh is the best fit for each situation.\n\nTo make it work, simply drag and drop the PCG Graph into the scene overlapping the objects you want the ivy to spawn on (which also need an \"Ivy\" tag assigned), and the meshes will immediately start spawning."
+                    }
+                ],
+                gallery: [pcgIvyCover, pcgIvyImg1, pcgIvyImg2, pcgIvyImg3, pcgIvyImg4, pcgIvyImg5]
             },
             {
                 id: "pcg8",
                 title: "PCG Dynamic Props Placement Tool",
-                image: placeholderImg,
-                description: "Context-aware procedural prop scattering for rapid environment dressing.",
-                detailedContent: [{ heading: "Dynamic Props Logic", text: "Rule-based placement, collision filtering, and variation controls for props." }]
+                image: pcgDynamicPropsCover,
+                videoUrl: "https://youtu.be/4w4fLDML5-E",
+                description: "PCG tool for dynamic prop assembly placement with obstacle avoidance and surface snapping.",
+                detailedContent: [
+                    {
+                        text: "This tool has 2 main functions:\n• Place assemblies of assets in the world that dynamically avoid overlapping with walls and other obstacles\n• Snap and align automatically to any surface\n\nThis tool needs LI (Level Instance) assemblies of assets to work.\nAfter creating the LI, you have to convert it into a PCG Data Asset; this will create a PCG Data Asset compatible with the PCG Graph.\nNow you can assign these PCG Data Assets to the Assemblies array in the Blueprint."
+                    },
+                    {
+                        gallery: [
+                            pcgDynamicPropsSetupImg,
+                            pcgDynamicPropsTool1,
+                            pcgDynamicPropsTool2,
+                            pcgDynamicPropsTool3,
+                            pcgDynamicPropsTool4,
+                            pcgDynamicPropsTool5,
+                            pcgDynamicPropsTool6
+                        ]
+                    },
+                    {
+                        text: "The tool automatically detects the bounding boxes, the transform points, and the centers of the meshes inside the LI and of the obstacles, calculating a free spot to translate to when two objects collide.\n\nIf an asset in the world is an obstacle that the PCG must avoid, add the PCG_Obstacle tag to it so the PCG graph recognizes it as an Obstacle.\n\nOnce the setup is done, moving the Blueprint close to a PCG_Obstacle makes the assets dynamically search for a free spot in the assembly area, avoiding other assembly meshes.\n\nThe tool automatically snaps to any surface dynamically.\nJust move the asset to any surface to trigger the snapping.\nIf the assets snap onto higher surfaces, use the Snap Height parameter, which defines the height from which the asset projects onto surfaces. Excessive values can cause the asset to project onto higher surfaces."
+                    }
+                ],
+                gallery: [pcgDynamicPropsSnap1, pcgDynamicPropsSnap3, pcgDynamicPropsSnap4]
             },
             {
                 id: "pcg9",
                 title: "PCG Ultimate Cables Tool",
-                image: placeholderImg,
+                image: pcgCablesCover,
+                videoUrl: "https://youtu.be/8qllp9FaV2o",
                 description: "Procedural cable and wire generator with sag and attachment points.",
-                detailedContent: [{ heading: "Ultimate Cables Logic", text: "Spline catenary generation and automated instancing of hanging cables." }]
+                detailedContent: [
+                    {
+                        text: "This is a very advanced tool to generate procedural cables and cover all the possible situations that cables or hanging objects may require.\nIt is based on a spline that automatically calculates the wires' direction, parabola, subdivision, and angles.\nThese parameters are then exposed in the PCG Graph, where the cable meshes and anchor point meshes spawn.\nIt also allows adding multiple anchor points, spawning assets along the cable, and detecting the ground to dynamically place wires on the terrain and nearby assets when found."
+                    }
+                ],
+                gallery: [pcgCablesCover, pcgCablesImg1, pcgCablesImg2, pcgCablesImg3]
             }
         ]
     },
@@ -225,13 +310,6 @@ const projects = [
                 detailedContent: [{ heading: "Character Shading", text: "Details on SSS profile and micro-detail texturing." }]
             },
             {
-                id: "s10",
-                title: "Garment Shader",
-                image: placeholderImg,
-                description: "Advanced garment shading techniques for character apparel.",
-                detailedContent: [{ heading: "Garment Shading", text: "Layered materials for complex clothing." }]
-            },
-            {
                 id: "s11",
                 title: "Weapons Shader",
                 image: placeholderImg,
@@ -248,10 +326,10 @@ const projects = [
             {
                 id: "s13",
                 title: "Fake Lighting Shader",
-                image: placeholderImg,
+                image: fakeLightingCover,
                 videoUrl: "https://youtu.be/uUUNInSl1Co",
-                description: "Stylized lighting model for non-photorealistic rendering.",
-                detailedContent: [{ heading: "Fake Lighting Math", text: "Custom lighting calculations using dot products and ramp textures." }]
+                description: "Fake lighting shader for creating custom lighting sources.",
+                gallery: [fakeLightingImg1, fakeLightingImg2, fakeLightingImg3]
             }
         ]
     },
@@ -263,13 +341,6 @@ const projects = [
         description: "Custom editor tools and pipeline automation scripts.",
         technologies: ["Unreal Engine 5"],
         modules: [
-            {
-                id: "ts1",
-                title: "Procedural Spline Tool",
-                image: placeholderImg,
-                description: "Blueprint tool for placing objects along a spline with randomization.",
-                detailedContent: [{ heading: "Spline Logic", text: "How the spline component drives the instantiation of static meshes." }]
-            },
             {
                 id: "ts2",
                 title: "Level Design Tools",
@@ -407,201 +478,233 @@ const projects = [
         technologies: ["Unreal Engine 5"]
     },
     {
-        id: 4,
-        title: "Love, Death & Robots",
-        category: "Graduation Thesis",
-        image: ldrLogo,
-        videoUrl: "https://www.youtube.com/watch?v=4RnbBskHGXY",
-        description: "Graduation thesis project inspired by the visual style of Love, Death & Robots.",
-        detailedContent: [
-            {
-                heading: "LOVE, DEATH & ROBOTS THESIS TRIBUTE",
-                text: "This Short Movie is the result of the Final Masterclass Thesis of my 3D Course at Skyup Academy."
-            },
-            {
-                text: "The Movie is based on the Three Robots episode from the series Love, Death & Robots."
-            },
-            {
-                text: "We created a production environment dividing our class in roles to produce the most efficent workflow and pipeline possible to recreate the shots."
-            },
-            {
-                text: "My role was Lead Animator, so i had to animate the characters with other animators, coordinate them and try to match the robots movements as faithful as possible to the original episode."
-            },
-            {
-                text: "I fully animated the Orange Robot and helped animating the other ones. I also made the Orange and Triangle Robots Rigs and some minor 3D Models, Texturing and Lighting."
-            },
-            {
-                text: "I' m very happy with the final result and I want to thank all my classmates and friends for the work and dedication."
-            },
-            {
-                video: orangeRobotVideo
-            },
-            {
-                heading: "WORKFLOW",
-                text: "Since I was Lead Animator and the Second Rigger, I had to organize the other animators work, trying to understand the movements of the robots and searching more references as possible, from the original episodes and from mechanics videos to undestand how an automata will move."
-            },
-            {
-                text: "I had also to sync with the Lead Rigger to split between us the 3 rigs we had to do and we decided I had to make the Orange Robot and the Triangle Robot."
-            },
-            {
-                text: "When the rigs were finished, the animation team could start working and I helped animating almost all the robots and I fully animated by myself the Orange one."
-            },
-            {
-                text: "I'm very satisfied with the result and how my team worked."
-            }
-        ],
-        gallery: [
-            skyupFrame1,
-            skyupFrame2,
-            skyupFrame4,
-            skyupFrame5
-        ],
-        technologies: ["Maya", "Zbrush", "Substance Painter", "Vray"]
-    },
-    {
-        id: 5,
-        title: "Cosi Comodo Commercials",
-        category: "Commercial",
-        image: cosiComodoImg,
-        description: "3D Modeling, Texturing, Rigging and Animation of a Stylized Dragon",
-        videoUrl: "https://www.youtube.com/watch?v=GeFaYmulDzM",
-        detailedContent: [
-            {
-                heading: "COSI COMODO COMMERCIAL",
-                text: "This was my first freelance work. The contact of the client was given to me by Mauro Baldissera, the Skyup Academy Director and Teacher."
-            },
-            {
-                text: "My job was to Model, Texture, Rig and Animate 2 shots of a Toon Dragon talking about a Home Delivery Supermarket App."
-            },
-            {
-                video: dragonRigVideo
-            },
-            {
-                heading: "WORKFLOW",
-                text: "Starting from a very basic concept, I sedigned the Toon Version of the Dragon, fully modeled in Zbrush."
-            },
-            {
-                text: "Once I got the approval from the Art Director, I started texturing in Substance Painter, with the same freedom I had for the 3D Model."
-            },
-            {
-                text: "Then I rigged it in a very basic way, because we decided that the Dragon would have stayed in the same place for the whole scenes and then I animated it syncing the dragon movements and lipsync with the audio of the scene."
-            },
-            {
-                text: "For the Lipsync and the tongue I created multiple Blend Shapes and animate the transitions between them."
-            },
-            {
-                video: "https://www.youtube.com/watch?v=DKJi8vA3_ZU"
-            },
-            {
-                heading: "LINKS",
-                links: [
-                    { url: "https://differentglobal.com/comunicati-stampa/different-selex-cosicomodo/" },
-                    { url: "https://unacom.it/cosicomodo-it-lecommerce-del-gruppo-selex-festeggia-sette-anni-con-different/" },
-                    { url: "https://www.engage.it/campagne/cosicomodoit-l-ecommerce-del-gruppo-selex-festeggia-sette-anni-con-il-debutto-in-comunicazione.aspx" }
-                ]
-            }
-        ],
-        technologies: ["Maya", "Zbrush", "Substance Painter"]
-    },
-    {
-        id: 6,
-        title: "Berserker",
-        category: "Character Art",
+        id: 15,
+        title: "3D Generalist Works",
+        category: "3D Generalist",
         image: berserkerImg,
-        description: "High-fidelity 3D character model and look development.",
-        detailedContent: [
+        description: "Selected projects in 3D modeling, texturing, rigging, animation and VR.",
+        technologies: ["Maya", "Zbrush", "Substance Painter", "Unity", "Vray"],
+        modules: [
             {
-                image: berserkerMainImg
+                id: "pw1",
+                title: "Love, Death & Robots",
+                category: "Graduation Thesis",
+                image: ldrLogo,
+                videoUrl: "https://www.youtube.com/watch?v=4RnbBskHGXY",
+                description: "Graduation thesis project inspired by the visual style of Love, Death & Robots.",
+                detailedContent: [
+                    {
+                        heading: "LOVE, DEATH & ROBOTS THESIS TRIBUTE",
+                        text: "This Short Movie is the result of the Final Masterclass Thesis of my 3D Course at Skyup Academy."
+                    },
+                    {
+                        text: "The Movie is based on the Three Robots episode from the series Love, Death & Robots."
+                    },
+                    {
+                        text: "We created a production environment dividing our class in roles to produce the most efficent workflow and pipeline possible to recreate the shots."
+                    },
+                    {
+                        text: "My role was Lead Animator, so i had to animate the characters with other animators, coordinate them and try to match the robots movements as faithful as possible to the original episode."
+                    },
+                    {
+                        text: "I fully animated the Orange Robot and helped animating the other ones. I also made the Orange and Triangle Robots Rigs and some minor 3D Models, Texturing and Lighting."
+                    },
+                    {
+                        text: "I' m very happy with the final result and I want to thank all my classmates and friends for the work and dedication."
+                    },
+                    {
+                        video: orangeRobotVideo
+                    },
+                    {
+                        heading: "WORKFLOW",
+                        text: "Since I was Lead Animator and the Second Rigger, I had to organize the other animators work, trying to understand the movements of the robots and searching more references as possible, from the original episodes and from mechanics videos to undestand how an automata will move."
+                    },
+                    {
+                        text: "I had also to sync with the Lead Rigger to split between us the 3 rigs we had to do and we decided I had to make the Orange Robot and the Triangle Robot."
+                    },
+                    {
+                        text: "When the rigs were finished, the animation team could start working and I helped animating almost all the robots and I fully animated by myself the Orange one."
+                    },
+                    {
+                        text: "I'm very satisfied with the result and how my team worked."
+                    }
+                ],
+                gallery: [
+                    skyupFrame1,
+                    skyupFrame2,
+                    skyupFrame4,
+                    skyupFrame5
+                ],
+                technologies: ["Maya", "Zbrush", "Substance Painter", "Vray"]
             },
             {
-                images: [berserker2, berserker3]
+                id: "pw2",
+                title: "Cosi Comodo Commercials",
+                category: "Commercial",
+                image: cosiComodoImg,
+                description: "3D Modeling, Texturing, Rigging and Animation of a Stylized Dragon",
+                videoUrl: "https://www.youtube.com/watch?v=GeFaYmulDzM",
+                detailedContent: [
+                    {
+                        heading: "COSI COMODO COMMERCIAL",
+                        text: "This was my first freelance work. The contact of the client was given to me by Mauro Baldissera, the Skyup Academy Director and Teacher."
+                    },
+                    {
+                        text: "My job was to Model, Texture, Rig and Animate 2 shots of a Toon Dragon talking about a Home Delivery Supermarket App."
+                    },
+                    {
+                        video: dragonRigVideo
+                    },
+                    {
+                        heading: "WORKFLOW",
+                        text: "Starting from a very basic concept, I sedigned the Toon Version of the Dragon, fully modeled in Zbrush."
+                    },
+                    {
+                        text: "Once I got the approval from the Art Director, I started texturing in Substance Painter, with the same freedom I had for the 3D Model."
+                    },
+                    {
+                        text: "Then I rigged it in a very basic way, because we decided that the Dragon would have stayed in the same place for the whole scenes and then I animated it syncing the dragon movements and lipsync with the audio of the scene."
+                    },
+                    {
+                        text: "For the Lipsync and the tongue I created multiple Blend Shapes and animate the transitions between them."
+                    },
+                    {
+                        video: "https://www.youtube.com/watch?v=DKJi8vA3_ZU"
+                    },
+                    {
+                        heading: "LINKS",
+                        links: [
+                            { url: "https://differentglobal.com/comunicati-stampa/different-selex-cosicomodo/" },
+                            { url: "https://unacom.it/cosicomodo-it-lecommerce-del-gruppo-selex-festeggia-sette-anni-con-different/" },
+                            { url: "https://www.engage.it/campagne/cosicomodoit-l-ecommerce-del-gruppo-selex-festeggia-sette-anni-con-il-debutto-in-comunicazione.aspx" }
+                        ]
+                    }
+                ],
+                technologies: ["Maya", "Zbrush", "Substance Painter"]
             },
             {
-                heading: "BERSERKER",
-                text: "This character is the result of a team work of 5 people done during the CG Masterclass at Skyup Academy."
+                id: "pw3",
+                title: "Berserker",
+                category: "Character Art",
+                image: berserkerImg,
+                description: "High-fidelity 3D character model and look development.",
+                detailedContent: [
+                    {
+                        image: berserkerMainImg
+                    },
+                    {
+                        images: [berserker2, berserker3]
+                    },
+                    {
+                        heading: "BERSERKER",
+                        text: "This character is the result of a team work of 5 people done during the CG Masterclass at Skyup Academy."
+                    },
+                    {
+                        text: "In this project my role was to Model and Texture some armor props like axes, belts, forearms, chainmail and some minor props."
+                    },
+                    {
+                        text: "I also Rigged and Posed the model and made Shading and LookDev in Maya."
+                    },
+                    {
+                        heading: "WORKFLOW",
+                        text: "We started analyzing the concept trying to understand how to divide the tasks between group members and how many elements composed the character."
+                    },
+                    {
+                        text: "We created then a wall of references and imagines a concept for a small environment."
+                    },
+                    {
+                        text: "Then we started blocking out the models keeping the volumes and the basic shapes of the concept. And continued modeling the High Poly details and the Environment."
+                    },
+                    {
+                        text: "Then we started photorealistic texturing in Substance Painter."
+                    },
+                    {
+                        text: "At the end, we rigged and posed the character and using X-GEN we added the fur of the beard and the coat and started with some render tests."
+                    }
+                ],
+                gallery: [
+                    berserker01,
+                    berserker02,
+                    berserker06
+                ],
+                technologies: ["Maya", "Zbrush", "Substance Painter", "X-GEN", "Vray"]
             },
             {
-                text: "In this project my role was to Model and Texture some armor props like axes, belts, forearms, chainmail and some minor props."
+                id: "pw4",
+                title: "Aquarium VR",
+                category: "Interactive / VR",
+                image: aquariumImg,
+                videoUrl: "https://www.youtube.com/watch?v=yVSJzF-MU0c",
+                description: "Interactive Encyclopedia VR experience exploring aquatic life.",
+                detailedContent: [
+                    {
+                        text: "VR project created for the Fine Arts Academy Thesis."
+                    },
+                    {
+                        text: "AQUARIUM is a VR Interactive Encyclopedia application where you can Explore in VR a marine environment to discover scientific and biological informations from the living species swimming around."
+                    },
+                    {
+                        text: "The main idea of this projects came to my mind because I wanted to create something that merged my two study paths, the Scientific one (from High School and the first Year of University) and the Artistic one where I got graduated."
+                    },
+                    {
+                        text: "I wanted to create something useful for learing at school in a new, interactive and funny way... also because I got really bored from the books pictures and I could not ever imagine what was going on in the real world."
+                    },
+                    {
+                        heading: "WORKFLOW",
+                        text: "I started building the Environment in Unity, the software we mostly used in Academy, being very careful to not make it too dense because the of the VR target."
+                    },
+                    {
+                        text: "I also had a lot of research about Marine Life and Underwater Environment to place the props in the most realistic way possible but also to place the fish in their natural habitat."
+                    },
+                    {
+                        text: "Once I populated the environment I added the fish from a Unity Pack from Marketplace and added a path for every fish that would have followed during the playthrough. I also added fish flocking for smaller fish and coral related fish."
+                    },
+                    {
+                        text: "Then I added the full movement control for VR and also a Raycast from the Right Hand in which players had to scan the fish (what will properly stop in place) to discover their informations with an interactive card that wll be stored later in a Fish Agenda."
+                    },
+                    {
+                        text: "In the game at the end there are more than 20 fish to collect and a large map to explore to discover curiosities about the Marine Fauna."
+                    }
+                ],
+                technologies: ["Unity", "C#", "VR"]
             },
             {
-                text: "I also Rigged and Posed the model and made Shading and LookDev in Maya."
-            },
-            {
-                heading: "WORKFLOW",
-                text: "We started analyzing the concept trying to understand how to divide the tasks between group members and how many elements composed the character."
-            },
-            {
-                text: "We created then a wall of references and imagines a concept for a small environment."
-            },
-            {
-                text: "Then we started blocking out the models keeping the volumes and the basic shapes of the concept. And continued modeling the High Poly details and the Environment."
-            },
-            {
-                text: "Then we started photorealistic texturing in Substance Painter."
-            },
-            {
-                text: "At the end, we rigged and posed the character and using X-GEN we added the fur of the beard and the coat and started with some render tests."
+                id: "pw5",
+                title: "Multimedia Design",
+                category: "Visual Effects & Events",
+                image: leilaImg,
+                videoUrl: "https://www.youtube.com/watch?v=JwbahYdfbN0",
+                description: "Includes major projects like 'Leila - The Land of Imagination' (Saudi National Day 2019) and 'Riyadh Season 2021' (Combat Field Design).",
+                technologies: ["Unreal Engine 5"]
             }
-        ],
-        gallery: [
-            berserker01,
-            berserker02,
-            berserker06
-        ],
-        technologies: ["Maya", "Zbrush", "Substance Painter", "X-GEN", "Vray"]
-    },
-    {
-        id: 7,
-        title: "Aquarium VR",
-        category: "Interactive / VR",
-        image: aquariumImg,
-        videoUrl: "https://www.youtube.com/watch?v=yVSJzF-MU0c",
-        description: "Interactive Encyclopedia VR experience exploring aquatic life.",
-        detailedContent: [
-            {
-                text: "VR project created for the Fine Arts Academy Thesis."
-            },
-            {
-                text: "AQUARIUM is a VR Interactive Encyclopedia application where you can Explore in VR a marine environment to discover scientific and biological informations from the living species swimming around."
-            },
-            {
-                text: "The main idea of this projects came to my mind because I wanted to create something that merged my two study paths, the Scientific one (from High School and the first Year of University) and the Artistic one where I got graduated."
-            },
-            {
-                text: "I wanted to create something useful for learing at school in a new, interactive and funny way... also because I got really bored from the books pictures and I could not ever imagine what was going on in the real world."
-            },
-            {
-                heading: "WORKFLOW",
-                text: "I started building the Environment in Unity, the software we mostly used in Academy, being very careful to not make it too dense because the of the VR target."
-            },
-            {
-                text: "I also had a lot of research about Marine Life and Underwater Environment to place the props in the most realistic way possible but also to place the fish in their natural habitat."
-            },
-            {
-                text: "Once I populated the environment I added the fish from a Unity Pack from Marketplace and added a path for every fish that would have followed during the playthrough. I also added fish flocking for smaller fish and coral related fish."
-            },
-            {
-                text: "Then I added the full movement control for VR and also a Raycast from the Right Hand in which players had to scan the fish (what will properly stop in place) to discover their informations with an interactive card that wll be stored later in a Fish Agenda."
-            },
-            {
-                text: "In the game at the end there are more than 20 fish to collect and a large map to explore to discover curiosities about the Marine Fauna."
-            }
-        ],
-        technologies: ["Unity", "C#", "VR"]
-    },
-    {
-        id: 1,
-        title: "Multimedia Design",
-        category: "Visual Effects & Events",
-        image: leilaImg,
-        videoUrl: "https://www.youtube.com/watch?v=JwbahYdfbN0",
-        description: "Includes major projects like 'Leila - The Land of Imagination' (Saudi National Day 2019) and 'Riyadh Season 2021' (Combat Field Design).",
-        technologies: ["Unreal Engine 5"]
+        ]
     }
 ];
 
+const resolveHistoryState = (overlayState) => {
+    if (!overlayState) {
+        return { project: null, module: null };
+    }
+    const project = projects.find((p) => p.id === overlayState.projectId) || null;
+    const module =
+        project && overlayState.moduleId && project.modules
+            ? project.modules.find((m) => m.id === overlayState.moduleId) || null
+            : null;
+    return { project, module };
+};
+
+let handledReloadLightbox = false;
+
 const Portfolio = () => {
-    const [selectedProject, setSelectedProject] = useState(null);
+    const [selectedProject, setSelectedProject] = useState(
+        () => resolveHistoryState(window.history.state?.portfolioOverlay).project
+    );
+    const [activeModule, setActiveModule] = useState(
+        () => resolveHistoryState(window.history.state?.portfolioOverlay).module
+    );
+    const [lightbox, setLightbox] = useState(null);
+    const lightboxRef = useRef(null);
+    const pendingContactScrollRef = useRef(false);
     const [unlockedNdaMap, setUnlockedNdaMap] = useState({});
     const [ndaSessionPassword, setNdaSessionPassword] = useState(() => {
         try {
@@ -610,6 +713,139 @@ const Portfolio = () => {
             return '';
         }
     });
+
+    useEffect(() => {
+        lightboxRef.current = lightbox;
+    }, [lightbox]);
+
+    // If the page was reloaded while a fullscreen lightbox was open, step back once to the underlying view
+    useEffect(() => {
+        if (!handledReloadLightbox && window.history.state?.portfolioOverlay?.lightbox) {
+            handledReloadLightbox = true;
+            window.history.back();
+        }
+    }, []);
+
+    // Sync overlay / module / lightbox navigation with browser history (mouse back button & mobile swipe back)
+    useEffect(() => {
+        const handlePopState = (event) => {
+            const overlayState = event.state?.portfolioOverlay;
+            if (!overlayState) {
+                setSelectedProject(null);
+                setActiveModule(null);
+                setLightbox(null);
+                return;
+            }
+
+            if (overlayState.lightbox && !lightboxRef.current) {
+                window.history.back();
+                return;
+            }
+
+            const { project, module } = resolveHistoryState(overlayState);
+            setSelectedProject(project);
+            setActiveModule(module);
+            if (!overlayState.lightbox) {
+                setLightbox(null);
+            }
+        };
+
+        window.addEventListener('popstate', handlePopState);
+        return () => window.removeEventListener('popstate', handlePopState);
+    }, []);
+
+    useEffect(() => {
+        if (!selectedProject && pendingContactScrollRef.current) {
+            pendingContactScrollRef.current = false;
+            requestAnimationFrame(() => {
+                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+            });
+        }
+    }, [selectedProject]);
+
+    const handleOpenProject = useCallback((project) => {
+        window.history.pushState(
+            {
+                portfolioOverlay: {
+                    projectId: project.id,
+                    moduleId: null,
+                    lightbox: false,
+                    depth: 1
+                }
+            },
+            ''
+        );
+        setSelectedProject(project);
+        setActiveModule(null);
+        setLightbox(null);
+    }, []);
+
+    const handleSelectModule = useCallback((module) => {
+        if (module) {
+            const current = window.history.state?.portfolioOverlay;
+            const projectId = current?.projectId ?? selectedProject?.id;
+            window.history.pushState(
+                {
+                    portfolioOverlay: {
+                        projectId,
+                        moduleId: module.id,
+                        lightbox: false,
+                        depth: 2
+                    }
+                },
+                ''
+            );
+            setActiveModule(module);
+            setLightbox(null);
+            return;
+        }
+
+        const current = window.history.state?.portfolioOverlay;
+        if (current?.moduleId && (current.depth || 0) >= 2) {
+            window.history.back();
+        } else {
+            setActiveModule(null);
+        }
+    }, [selectedProject]);
+
+    const handleOpenLightbox = useCallback((nextLightbox) => {
+        const current = window.history.state?.portfolioOverlay;
+        if (current && !current.lightbox) {
+            window.history.pushState(
+                {
+                    portfolioOverlay: {
+                        ...current,
+                        lightbox: true,
+                        depth: (current.depth || 1) + 1
+                    }
+                },
+                ''
+            );
+        }
+        setLightbox(nextLightbox);
+    }, []);
+
+    const handleCloseLightbox = useCallback(() => {
+        if (window.history.state?.portfolioOverlay?.lightbox) {
+            window.history.back();
+        } else {
+            setLightbox(null);
+        }
+    }, []);
+
+    const handleCloseProject = useCallback((options) => {
+        if (options?.scrollToContact) {
+            pendingContactScrollRef.current = true;
+        }
+        const depth = window.history.state?.portfolioOverlay?.depth || 0;
+        if (depth > 0) {
+            window.history.go(-depth);
+        } else {
+            setSelectedProject(null);
+            setActiveModule(null);
+            setLightbox(null);
+        }
+    }, []);
 
     const handleUnlockNda = useCallback(async (ndaId, password) => {
         const decrypted = await unlockNdaPayload(ndaId, password);
@@ -630,7 +866,7 @@ const Portfolio = () => {
 
                 <div className="portfolio-grid">
                     {projects.map((project) => (
-                        <div key={project.id} className="project-card" onClick={() => setSelectedProject(project)}>
+                        <div key={project.id} className="project-card" onClick={() => handleOpenProject(project)}>
                             <div className="project-image">
                                 <img src={project.image} alt={project.title} />
                                 <div className="overlay">
@@ -652,7 +888,13 @@ const Portfolio = () => {
                 <ProjectOverlay
                     key={selectedProject.id}
                     project={selectedProject}
-                    onClose={() => setSelectedProject(null)}
+                    activeModule={activeModule}
+                    onSelectModule={handleSelectModule}
+                    lightbox={lightbox}
+                    onOpenLightbox={handleOpenLightbox}
+                    onUpdateLightbox={setLightbox}
+                    onCloseLightbox={handleCloseLightbox}
+                    onClose={handleCloseProject}
                     unlockedNdaMap={unlockedNdaMap}
                     ndaSessionPassword={ndaSessionPassword}
                     onUnlockNda={handleUnlockNda}
