@@ -427,6 +427,9 @@
     height: 85vh;
     object-fit: contain;
     border-radius: 4px;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    transition: transform 0.18s ease-out;
 }
 
 .lightbox-close {

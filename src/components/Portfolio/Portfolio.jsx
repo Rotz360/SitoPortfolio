@@ -51,77 +51,18 @@ import profilingImg10 from '../../assets/portfolio/Profiling/img10.png';
 import profilingImg11 from '../../assets/portfolio/Profiling/img11.png';
 import profilingImg12 from '../../assets/portfolio/Profiling/img12.png';
 import profilingImg13 from '../../assets/portfolio/Profiling/img13.png';
-import vatHoudini1 from '../../assets/portfolio/VAT/houdini/2026-11-01_16h45_16.png';
-import vatHoudini2 from '../../assets/portfolio/VAT/houdini/2026-11-01_16h46_01.png';
-import vatHoudini3 from '../../assets/portfolio/VAT/houdini/2026-11-01_16h46_31.png';
-import vatHoudini4 from '../../assets/portfolio/VAT/houdini/2026-11-01_16h47_03.png';
-import vatHoudini5 from '../../assets/portfolio/VAT/houdini/2026-11-01_16h48_24.png';
-import vatUnreal1 from '../../assets/portfolio/VAT/unreal/2026-10-21_22h31_05.png';
-import vatUnreal2 from '../../assets/portfolio/VAT/unreal/2026-10-21_22h43_46.png';
-import vatUnreal3 from '../../assets/portfolio/VAT/unreal/blueprint.png';
-import vatUnreal4 from '../../assets/portfolio/VAT/unreal/material.png';
-import vatUnreal5 from '../../assets/portfolio/VAT/unreal/final1.png';
-import vatUnreal6 from '../../assets/portfolio/VAT/unreal/final2.png';
 import copsCover from '../../assets/portfolio/COPsTextureSplit/Cover.png';
-import copsImg1 from '../../assets/portfolio/COPsTextureSplit/2026-12-12_18h46_31.png';
-import copsImg2 from '../../assets/portfolio/COPsTextureSplit/2026-12-12_18h47_35.png';
-import copsImg3 from '../../assets/portfolio/COPsTextureSplit/2026-12-12_18h47_42.png';
-import copsImg4 from '../../assets/portfolio/COPsTextureSplit/2026-12-12_18h47_50.png';
-import copsImg5 from '../../assets/portfolio/COPsTextureSplit/2026-12-14_21h04_31.png';
-import copsCloudA from '../../assets/portfolio/COPsTextureSplit/clouds/Cloud A.png';
-import copsCloudATest from '../../assets/portfolio/COPsTextureSplit/clouds/CLOUD A Test.png';
-import copsCloudB from '../../assets/portfolio/COPsTextureSplit/clouds/Cloud B.png';
-import copsCloudBTest from '../../assets/portfolio/COPsTextureSplit/clouds/CLOUD B Test.png';
-import copsCloudD from '../../assets/portfolio/COPsTextureSplit/clouds/Cloud D.png';
-import copsCloudDTest from '../../assets/portfolio/COPsTextureSplit/clouds/CLOUD D Test.png';
-import rootsImg1 from '../../assets/portfolio/RootToolHDA/2026-11-12_09h27_52.png';
-import rootsImg2 from '../../assets/portfolio/RootToolHDA/2026-11-17_09h44_39.png';
-import rootsImg3 from '../../assets/portfolio/RootToolHDA/2026-11-17_09h45_31.png';
-import rootsImg4 from '../../assets/portfolio/RootToolHDA/2026-11-17_11h23_46.png';
-import rootsHoudiniImg from '../../assets/portfolio/RootToolHDA/houdini.png';
-import rootsParamImg from '../../assets/portfolio/RootToolHDA/parametri.png';
-import rootsVar1 from '../../assets/portfolio/RootToolHDA/variations (1).png';
-import rootsVar2 from '../../assets/portfolio/RootToolHDA/variations (2).png';
-import rootsVar3 from '../../assets/portfolio/RootToolHDA/variations (3).png';
-import rootsVar4 from '../../assets/portfolio/RootToolHDA/variations (4).png';
-import rootsVar5 from '../../assets/portfolio/RootToolHDA/variations (5).png';
-import rootsVar6 from '../../assets/portfolio/RootToolHDA/variations (6).png';
-import rootsVar7 from '../../assets/portfolio/RootToolHDA/variations (7).png';
 import rootsVar8 from '../../assets/portfolio/RootToolHDA/variations (8).png';
 import fakeLightingCover from '../../assets/portfolio/FakeLightingShader/Cover.png';
 import fakeLightingImg1 from '../../assets/portfolio/FakeLightingShader/2024-10-05_17h05_26.png';
 import fakeLightingImg2 from '../../assets/portfolio/FakeLightingShader/2024-10-05_17h06_27.png';
 import fakeLightingImg3 from '../../assets/portfolio/FakeLightingShader/2026-12-15_21h34_35.png';
 import pcgCablesCover from '../../assets/portfolio/PCGUltimateCables/Cover.png';
-import pcgCablesImg1 from '../../assets/portfolio/PCGUltimateCables/2026-12-03_17h29_56.png';
-import pcgCablesImg2 from '../../assets/portfolio/PCGUltimateCables/2026-12-04_10h53_47.png';
-import pcgCablesImg3 from '../../assets/portfolio/PCGUltimateCables/2026-12-04_12h49_18.png';
 import pcgIvyCover from '../../assets/portfolio/PCGIvyScatter/Cover.png';
-import pcgIvyImg1 from '../../assets/portfolio/PCGIvyScatter/2026-12-19_15h53_09.png';
-import pcgIvyImg2 from '../../assets/portfolio/PCGIvyScatter/2026-12-19_15h55_21.png';
-import pcgIvyImg3 from '../../assets/portfolio/PCGIvyScatter/2026-12-19_15h57_06.png';
-import pcgIvyImg4 from '../../assets/portfolio/PCGIvyScatter/2026-12-19_16h20_19.png';
-import pcgIvyImg5 from '../../assets/portfolio/PCGIvyScatter/2026-12-19_16h20_33.png';
-import pcgRoadCover from '../../assets/portfolio/PCGRoadTool/Cover.png';
 import pcgRoadCover1 from '../../assets/portfolio/PCGRoadTool/Cover1.png';
-import pcgRoadImg1 from '../../assets/portfolio/PCGRoadTool/img (1).png';
-import pcgRoadImg2 from '../../assets/portfolio/PCGRoadTool/img (2).png';
-import pcgRoadImg3 from '../../assets/portfolio/PCGRoadTool/img (3).png';
-import pcgRoadImg4 from '../../assets/portfolio/PCGRoadTool/img (4).png';
-import pcgRoadImg5 from '../../assets/portfolio/PCGRoadTool/img (5).png';
-import pcgRoadParam1 from '../../assets/portfolio/PCGRoadTool/parameters (1).png';
-import pcgRoadParam2 from '../../assets/portfolio/PCGRoadTool/parameters (2).png';
 import pcgDynamicPropsCover from '../../assets/portfolio/PCGDynamicPropsPlacement/Cover.png';
-import pcgDynamicPropsSetupImg from '../../assets/portfolio/PCGDynamicPropsPlacement/2026-11-25_11h34_21.png';
-import pcgDynamicPropsTool1 from '../../assets/portfolio/PCGDynamicPropsPlacement/tool (1).png';
-import pcgDynamicPropsTool2 from '../../assets/portfolio/PCGDynamicPropsPlacement/tool (2).png';
-import pcgDynamicPropsTool3 from '../../assets/portfolio/PCGDynamicPropsPlacement/tool (3).png';
-import pcgDynamicPropsTool4 from '../../assets/portfolio/PCGDynamicPropsPlacement/tool (4).png';
-import pcgDynamicPropsTool5 from '../../assets/portfolio/PCGDynamicPropsPlacement/tool (5).png';
-import pcgDynamicPropsTool6 from '../../assets/portfolio/PCGDynamicPropsPlacement/tool (6).png';
-import pcgDynamicPropsSnap1 from '../../assets/portfolio/PCGDynamicPropsPlacement/snap (1).png';
-import pcgDynamicPropsSnap3 from '../../assets/portfolio/PCGDynamicPropsPlacement/snap (3).png';
-import pcgDynamicPropsSnap4 from '../../assets/portfolio/PCGDynamicPropsPlacement/snap (4).png';
+import pcgSplineCover from '../../assets/portfolio/PCGSpline/Cover.png';
+import pcgFarmlandsCover from '../../assets/portfolio/PCGFarmlands/Cover.png';
 
 import ProjectOverlay from './ProjectOverlay';
 
@@ -141,107 +82,56 @@ const projects = [
                 title: "PCG Forest Tool",
                 image: pcgForestImg,
                 description: "PCG graph for spawning realistic forests with biome rules.",
-                detailedContent: [{ heading: "Forest Generator Logic", text: "Details on the PCG graph nodes used for tree placement and density control." }]
+                ndaId: "pcg-forest-tool"
             },
             {
                 id: "pcg2",
                 title: "PCG Spline Tool",
-                image: placeholderImg,
+                image: pcgSplineCover,
                 description: "Procedural placement of objects along a spline path.",
-                detailedContent: [{ heading: "Spline Tool Logic", text: "Explanation of how splines drive the instantiation of static meshes." }]
+                ndaId: "pcg-spline-tool"
             },
             {
                 id: "pcg3",
                 title: "PCG Crops Tool",
-                image: placeholderImg,
-                description: "System for efficient crop scattering on landscape layers.",
-                detailedContent: [{ heading: "Crops System", text: "Techniques for large-scale crop rendering and placement." }]
+                image: pcgFarmlandsCover,
+                description: "System for efficient crop scattering.",
+                ndaId: "pcg-crops-tool"
             },
             {
                 id: "pcg5",
                 title: "PCG Road Tool",
                 image: pcgRoadCover1,
-                videoUrl: "https://youtu.be/9sh5nYpfqQk",
                 description: "PCG based tool to build roads.",
-                detailedContent: [
-                    {
-                        text: "The scope of this tool was to create something more handy and easier to use for Environment Artists. The road deforms the landscape using Landscape Patches and it is also possible to increase and decrease their number to better match the spline path.\nThe landscape patches automatically adapt to each spline segment and deform the landscape based on the height of the spline point.\nConnected to the Road BP there is a PCG Graph that generates points along the spline allowing the artists to spawn assets along the path.\nThe PCG Parameters are exposed in a Data Asset."
-                    },
-                    {
-                        gallery: [pcgRoadImg4, pcgRoadImg5, pcgRoadCover, pcgRoadImg1, pcgRoadImg2, pcgRoadImg3]
-                    },
-                    {
-                        heading: "Spawn Modes & Sides",
-                        text: "There are multiple ways to spawn assets by changing the Mode and Sides parameters:\n• Mode:\n\u00A0\u00A0\u00A0- Center: spawns the meshes in the middle of the road\n\u00A0\u00A0\u00A0- Borders: spawns the meshes in the borders of the road (see Sides)\n\u00A0\u00A0\u00A0- Continuous: spawns the meshes in the borders of the road reworking the spline to make it less noisy (good for fences or walls only)\n\n• Sides (only works if Mode is Borders):\n\u00A0\u00A0\u00A0- Mirror: spawns the same line of meshes on both banks\n\u00A0\u00A0\u00A0- Independent: spawns meshes on the borders one line independently from the other\n\u00A0\u00A0\u00A0- Right: spawns meshes only on the right side\n\u00A0\u00A0\u00A0- Left: spawns meshes only on the left side"
-                    },
-                    {
-                        gallery: [pcgRoadParam1, pcgRoadParam2]
-                    },
-                    {
-                        heading: "Group Parameter & RVT Stamps",
-                        text: "Then there are also other parameters to control the size and position of the spawned meshes and there is a possibility to create groups of assets to spawn multiple assets with the same setup using the Group Parameter:\n• Write here the name of the group the meshes spawned should be in.\n• Adding a name allows to spawn multiple meshes with the same setup and overlap them.\n• If a group is not assigned, the meshes spawn and density will be based on the Weight values.\n• When a group is created, all meshes in a group use settings of 1st entry and those will apply to all the group members.\n\nThere is also a parameter to write the mesh information to the RVT. The mesh will not spawn anymore, but its stamp will appear on the road acting like a decal to add variations on the road surface."
-                    }
-                ]
+                ndaId: "pcg-road-tool"
             },
             {
                 id: "pcg6",
                 title: "PCG River Tool",
                 image: placeholderImg,
                 description: "Procedural river generator with bank scattering and spline flow.",
-                detailedContent: [{ heading: "River Tool Logic", text: "Techniques for spline-guided river paths, water materials, and shoreline props." }]
+                ndaId: "pcg-river-tool"
             },
             {
                 id: "pcg7",
                 title: "PCG Ivy Scatter Tool",
                 image: pcgIvyCover,
-                videoUrl: "https://youtu.be/f6Yu2QpIhw4",
                 description: "Procedural tool for scattering ivy across surfaces.",
-                detailedContent: [
-                    {
-                        text: "This tool was really helpful for environment artists because it allows them to speed up the dressing of the environment with Ivy Meshes significantly.\nIt automatically detects the edges, slopes, and cavities of a group of meshes and dynamically generates the points where PCG spawns the proper ivy asset based on possible obstacles.\nAll mesh obstacle detection is handled inside a Blueprint whose class is PCGBlueprint Point Processor Simple Element, which allows creating custom Blueprint functions for PCG Graphs.\n\nThe Ivy Meshes are stored in a Data Table read by the PCG graph, which stores size, pivot point, and bounds information for every mesh inside the PCG Data so the Blueprint algorithm can decide which Ivy Mesh is the best fit for each situation.\n\nTo make it work, simply drag and drop the PCG Graph into the scene overlapping the objects you want the ivy to spawn on (which also need an \"Ivy\" tag assigned), and the meshes will immediately start spawning."
-                    }
-                ],
-                gallery: [pcgIvyCover, pcgIvyImg1, pcgIvyImg2, pcgIvyImg3, pcgIvyImg4, pcgIvyImg5]
+                ndaId: "pcg-ivy-scatter-tool"
             },
             {
                 id: "pcg8",
                 title: "PCG Dynamic Props Placement Tool",
                 image: pcgDynamicPropsCover,
-                videoUrl: "https://youtu.be/4w4fLDML5-E",
                 description: "PCG tool for dynamic prop assembly placement with obstacle avoidance and surface snapping.",
-                detailedContent: [
-                    {
-                        text: "This tool has 2 main functions:\n• Place assemblies of assets in the world that dynamically avoid overlapping with walls and other obstacles\n• Snap and align automatically to any surface\n\nThis tool needs LI (Level Instance) assemblies of assets to work.\nAfter creating the LI, you have to convert it into a PCG Data Asset; this will create a PCG Data Asset compatible with the PCG Graph.\nNow you can assign these PCG Data Assets to the Assemblies array in the Blueprint."
-                    },
-                    {
-                        gallery: [
-                            pcgDynamicPropsSetupImg,
-                            pcgDynamicPropsTool1,
-                            pcgDynamicPropsTool2,
-                            pcgDynamicPropsTool3,
-                            pcgDynamicPropsTool4,
-                            pcgDynamicPropsTool5,
-                            pcgDynamicPropsTool6
-                        ]
-                    },
-                    {
-                        text: "The tool automatically detects the bounding boxes, the transform points, and the centers of the meshes inside the LI and of the obstacles, calculating a free spot to translate to when two objects collide.\n\nIf an asset in the world is an obstacle that the PCG must avoid, add the PCG_Obstacle tag to it so the PCG graph recognizes it as an Obstacle.\n\nOnce the setup is done, moving the Blueprint close to a PCG_Obstacle makes the assets dynamically search for a free spot in the assembly area, avoiding other assembly meshes.\n\nThe tool automatically snaps to any surface dynamically.\nJust move the asset to any surface to trigger the snapping.\nIf the assets snap onto higher surfaces, use the Snap Height parameter, which defines the height from which the asset projects onto surfaces. Excessive values can cause the asset to project onto higher surfaces."
-                    }
-                ],
-                gallery: [pcgDynamicPropsSnap1, pcgDynamicPropsSnap3, pcgDynamicPropsSnap4]
+                ndaId: "pcg-dynamic-props-placement-tool"
             },
             {
                 id: "pcg9",
                 title: "PCG Ultimate Cables Tool",
                 image: pcgCablesCover,
-                videoUrl: "https://youtu.be/8qllp9FaV2o",
                 description: "Procedural cable and wire generator with sag and attachment points.",
-                detailedContent: [
-                    {
-                        text: "This is a very advanced tool to generate procedural cables and cover all the possible situations that cables or hanging objects may require.\nIt is based on a spline that automatically calculates the wires' direction, parabola, subdivision, and angles.\nThese parameters are then exposed in the PCG Graph, where the cable meshes and anchor point meshes spawn.\nIt also allows adding multiple anchor points, spawning assets along the cable, and detecting the ground to dynamically place wires on the terrain and nearby assets when found."
-                    }
-                ],
-                gallery: [pcgCablesCover, pcgCablesImg1, pcgCablesImg2, pcgCablesImg3]
+                ndaId: "pcg-ultimate-cables-tool"
             }
         ]
     },
@@ -384,7 +274,7 @@ const projects = [
                 title: "Procedural Vines HDA",
                 image: placeholderImg,
                 description: "Houdini Digital Asset for generating procedural vines on static meshes.",
-                detailedContent: [{ heading: "Vines Logic", text: "Algorithm for climbing vines using shortest path and noise." }]
+                ndaId: "procedural-vines-hda"
             },
             {
                 id: "ht2",
@@ -398,51 +288,21 @@ const projects = [
                 title: "COPs Texture Split",
                 image: copsCover,
                 description: "Houdini COPs setup to rework texture channels to adapt clouds to SoStylized Clouds System.",
-                detailedContent: [
-                    { text: "I had to create this setup because of the precise requirements the SoStylized clouds material required for the clouds setup." },
-                    { gallery: [copsCloudATest, copsCloudA, copsCloudBTest, copsCloudB, copsCloudDTest, copsCloudD] },
-                    { text: "Once received the textures, import it in Houdini and automatically the RGBA channels will be split, reworked and packed again in a new textures with completely different channels.\nR --> Greyscale base color\nG --> Highlight\nB --> Flow animation\nA --> Alpha Mask\n\nThis was used to achieve a stylized look of the sky and was abandoned after switching to a more realistic game style." }
-                ],
-                gallery: [copsImg1, copsImg2, copsImg3, copsImg4, copsImg5]
+                ndaId: "cops-texture-split"
             },
             {
                 id: "ht4",
                 title: "VAT Driven Animation",
                 image: vatDrivenImg,
-                topVideoUrl: "https://youtu.be/a1pu6OaaIZ8",
                 description: "Houdini VAT-driven RBD destruction for a reverse-repair system",
-                detailedContent: [
-                    { text: "This is the setup for a system called Time Corruption which core gameplay idea is to repair objects with magic when shooting at them. The reverse animation must be visible and to achieve the visual look I used a VAT driven animation in Houdini.\n\nThe setup in Houdini is quite simple, the fracture is made with a RBD Material Fracture and the animation driven by a RBD Bullet Solver to apply some different forces to apply variations for each broken piece required.\n\nVAT Animations can't have collisions connected to each piece, so the player can easily pass through it.\n\nIn the final part of the Houdini graph, I created the logic to create new collisions from the final frame of the animation. This exported broken mesh is the initial state of the system." },
-                    { gallery: [vatHoudini2, vatHoudini3, vatHoudini4, vatHoudini5, vatHoudini1] },
-                    { video: "https://youtu.be/DO17XbjOWxc" },
-                    {
-                        heading: "THE WORKFLOW",
-                        text: "Initial State: The broken static mesh is placed in the level with collision enabled.\n\nTrigger: When the player interacts with the object (e.g., via the gun), the Blueprint swaps the static mesh for the VAT animated mesh (which has no collision).\n\nAnimation: The repair animation plays.\n\nFinal State: Once the animation finishes, the Blueprint swaps it back to a static mesh in its repaired state, with collision re-enabled."
-                    },
-                    { gallery: [vatUnreal1, vatUnreal2, vatUnreal3, vatUnreal4, vatUnreal5, vatUnreal6] }
-                ]
+                ndaId: "vat-driven-animation"
             },
             {
                 id: "ht5",
                 title: "Procedural Roots HDA",
                 image: rootsVar8,
-                topVideoUrl: "https://youtu.be/wuVAkaPV1Y4",
                 description: "Creates procedural roots that follow object shapes and cavities.",
-                detailedContent: [
-                    {
-                        text: "The main inspiration for this tool was the ancient temples of Cambodia, in particular Angkor Wat, where trees have taken over the ruins over the centuries.\n\nThe basic HDA setup starts by drawing a simple spline close to the objects where the roots need to grow.\nThese objects are converted into VDBs in Houdini, where the root path is generated based on a point selection.\nThe starting point is the same for all branches; then, for each connected mesh, endpoints are randomly calculated where the secondary branches of the root can generate. The main path of the root is always thicker than the secondary branches.\nAfter the root splines are generated, I added extra parameters for noise variations and twisted roots.\n\nFinally, I also added the option to avoid tagged obstacles along the root path. The roots will avoid growing on these objects and will instead grow around their perimeter."
-                    },
-                    {
-                        gallery: [rootsImg1, rootsImg2, rootsImg3, rootsImg4, rootsHoudiniImg, rootsParamImg]
-                    },
-                    {
-                        heading: "Tool Parameters:",
-                        text: "• Roots Number: sets the number of primary branches\n• Secondary Roots Number: sets the number of secondary branches\n• Roots Seed: changes the seed of the roots\n• Roots Offset: changes the roots layout (it works directly on the geometry rather than the seed; lower values between 0 and 0.1 can produce more noticeable patterns)\n• Roots Radius: sets the start size of the whole root\n• Roots Length: sets the length of the generated roots\n• Roots Smoothness: sets how smooth the roots are\n• Roots Thickness: ramp to set how thick the root is from beginning to end. Create different points to have more thickness variation along the root length.\n• Roots Tolerance: sets how closely the roots follow the mesh shape and cavities\n• Roots Noise Freq: sets how noisy the roots will be\n• Roots Noise Amount: sets the noise intensity\n• Enable Roots Twists: enables smaller roots that twist around bigger roots\n• Twisted Roots Radius: sets the start size of the twisted roots\n• Twisted Roots Length: sets the length of the twisted roots\n• Number of Twists: sets the number of twists the roots make\n• Twisted Roots Opening: ramp that sets how close the twisted roots are to the primary roots\n• Twisted Roots Thickness: ramp to set how thick the twisted root is from beginning to end. Create different points to have more thickness variation along the root length.\n\nThe roots will generate with a red material by default for better visualization."
-                    },
-                    {
-                        gallery: [rootsVar1, rootsVar2, rootsVar3, rootsVar4, rootsVar5, rootsVar6, rootsVar7, rootsVar8]
-                    }
-                ]
+                ndaId: "procedural-roots-hda"
             }
         ]
     },

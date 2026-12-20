@@ -54,6 +54,9 @@ const ProjectOverlay = ({
 
     const overlayContentRef = useRef(null);
     const folderScrollRef = useRef(0);
+    const touchStateRef = useRef(null);
+    const suppressBackdropClickRef = useRef(false);
+    const [swipeOffsetX, setSwipeOffsetX] = useState(0);
     const [ndaForm, setNdaForm] = useState({ id: null, password: '', error: '' });
     const [isUnlocking, setIsUnlocking] = useState(false);
     const [failedAutoUnlockId, setFailedAutoUnlockId] = useState(null);
@@ -144,6 +147,77 @@ const ProjectOverlay = ({
 
     const isLightboxOpen = lightbox !== null;
     const isGalleryLightbox = Boolean(lightbox?.images);
+
+    const handleLightboxTouchStart = useCallback((e) => {
+        if (!isGalleryLightbox || (lightbox?.images?.length ?? 0) <= 1) return;
+        if (e.touches.length !== 1) {
+            touchStateRef.current = null;
+            setSwipeOffsetX(0);
+            return;
+        }
+        if (e.target?.closest?.('button')) return;
+        if (window.visualViewport && window.visualViewport.scale > 1.05) return;
+
+        const touch = e.touches[0];
+        // Leave the outer 24px edges free for the OS/browser back-swipe gesture
+        if (touch.clientX < 24 || touch.clientX > window.innerWidth - 24) return;
+
+        touchStateRef.current = {
+            startX: touch.clientX,
+            startY: touch.clientY,
+            lastX: touch.clientX,
+            isHorizontal: null
+        };
+    }, [isGalleryLightbox, lightbox?.images?.length]);
+
+    const handleLightboxTouchMove = useCallback((e) => {
+        const state = touchStateRef.current;
+        if (!state) return;
+        if (e.touches.length !== 1) {
+            touchStateRef.current = null;
+            setSwipeOffsetX(0);
+            return;
+        }
+
+        const touch = e.touches[0];
+        const dx = touch.clientX - state.startX;
+        const dy = touch.clientY - state.startY;
+        state.lastX = touch.clientX;
+
+        if (state.isHorizontal === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+            state.isHorizontal = Math.abs(dx) > Math.abs(dy) * 1.1;
+        }
+
+        if (state.isHorizontal) {
+            setSwipeOffsetX(dx * 0.45);
+        }
+    }, []);
+
+    const handleLightboxTouchEnd = useCallback(() => {
+        const state = touchStateRef.current;
+        touchStateRef.current = null;
+        setSwipeOffsetX(0);
+        if (!state || !state.isHorizontal) return;
+
+        const dx = state.lastX - state.startX;
+        if (Math.abs(dx) >= 45) {
+            suppressBackdropClickRef.current = true;
+            setTimeout(() => {
+                suppressBackdropClickRef.current = false;
+            }, 350);
+
+            if (dx < 0) {
+                nextImage();
+            } else {
+                prevImage();
+            }
+        }
+    }, [nextImage, prevImage]);
+
+    const handleLightboxTouchCancel = useCallback(() => {
+        touchStateRef.current = null;
+        setSwipeOffsetX(0);
+    }, []);
 
     // Keyboard navigation
     useEffect(() => {
@@ -384,7 +458,21 @@ const ProjectOverlay = ({
 
             {/* Lightbox Modal */}
             {isLightboxOpen && currentLightboxImage && (
-                <div className="lightbox-backdrop" onClick={(e) => { e.stopPropagation(); closeLightbox(); }}>
+                <div
+                    className="lightbox-backdrop"
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        if (suppressBackdropClickRef.current) {
+                            suppressBackdropClickRef.current = false;
+                            return;
+                        }
+                        closeLightbox();
+                    }}
+                    onTouchStart={handleLightboxTouchStart}
+                    onTouchMove={handleLightboxTouchMove}
+                    onTouchEnd={handleLightboxTouchEnd}
+                    onTouchCancel={handleLightboxTouchCancel}
+                >
                     <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
                         <button className="lightbox-close" onClick={closeLightbox}>×</button>
 
@@ -392,7 +480,12 @@ const ProjectOverlay = ({
                             <button className="lightbox-nav prev" onClick={prevImage}>&#10094;</button>
                         )}
 
-                        <img src={currentLightboxImage} alt={`Fullscreen view`} />
+                        <img
+                            src={currentLightboxImage}
+                            alt={`Fullscreen view`}
+                            draggable={false}
+                            style={swipeOffsetX !== 0 ? { transform: `translateX(${swipeOffsetX}px)`, transition: 'none' } : undefined}
+                        />
 
                         {isGalleryLightbox && lightbox.images.length > 1 && (
                             <button className="lightbox-nav next" onClick={nextImage}>&#10095;</button>
