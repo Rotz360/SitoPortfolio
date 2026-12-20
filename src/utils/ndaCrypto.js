@@ -1,4 +1,8 @@
-const ndaModules = import.meta.glob('../data/nda/*.enc.json');
+const ndaAssetUrls = import.meta.glob('../data/nda/*.enc.json', {
+    query: '?url',
+    import: 'default',
+    eager: true,
+});
 
 function base64ToBytes(base64) {
     const binary = atob(base64);
@@ -17,13 +21,16 @@ export async function unlockNdaPayload(ndaId, password) {
         throw new Error('Decryption requires a secure context (HTTPS or localhost).');
     }
 
-    const loader = ndaModules[`../data/nda/${ndaId}.enc.json`];
-    if (!loader) {
+    const assetUrl = ndaAssetUrls[`../data/nda/${ndaId}.enc.json`];
+    if (!assetUrl) {
         throw new Error(`Protected content bundle not found for "${ndaId}".`);
     }
 
-    const mod = await loader();
-    const bundle = mod.default || mod;
+    const response = await fetch(assetUrl);
+    if (!response.ok) {
+        throw new Error(`Failed to load protected content bundle for "${ndaId}" (${response.status}).`);
+    }
+    const bundle = await response.json();
 
     const salt = base64ToBytes(bundle.salt);
     const iv = base64ToBytes(bundle.iv);

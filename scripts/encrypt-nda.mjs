@@ -1,7 +1,11 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
+
+const execFileAsync = promisify(execFile);
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -9,6 +13,8 @@ const ndaSourceDir = path.join(rootDir, 'nda-content');
 const ndaOutputDir = path.join(rootDir, 'src', 'data', 'nda');
 
 const ITERATIONS = 200000;
+const WEBP_QUALITY = '90';
+const OPTIMIZABLE_EXTS = new Set(['.png', '.jpg', '.jpeg']);
 
 const MIME_BY_EXT = {
     '.jpg': 'image/jpeg',
@@ -18,6 +24,39 @@ const MIME_BY_EXT = {
     '.gif': 'image/gif',
     '.svg': 'image/svg+xml',
 };
+
+async function encodeAssetDataUrl(filePath) {
+    const ext = path.extname(filePath).toLowerCase();
+    const originalMime = MIME_BY_EXT[ext] || 'application/octet-stream';
+    const originalBytes = await fs.readFile(filePath);
+
+    if (OPTIMIZABLE_EXTS.has(ext)) {
+        try {
+            const { stdout } = await execFileAsync(
+                'ffmpeg',
+                [
+                    '-hide_banner',
+                    '-loglevel', 'error',
+                    '-i', filePath,
+                    '-frames:v', '1',
+                    '-c:v', 'libwebp',
+                    '-quality', WEBP_QUALITY,
+                    '-compression_level', '6',
+                    '-f', 'webp',
+                    'pipe:1',
+                ],
+                { encoding: 'buffer', maxBuffer: 50 * 1024 * 1024 }
+            );
+            if (stdout?.length > 0 && stdout.length < originalBytes.length) {
+                return `data:image/webp;base64,${stdout.toString('base64')}`;
+            }
+        } catch {
+            // Fall back to original bytes if ffmpeg is unavailable
+        }
+    }
+
+    return `data:${originalMime};base64,${originalBytes.toString('base64')}`;
+}
 
 /**
  * Recursively resolves `{ "$asset": "relative/path" }` placeholders into base64 data URLs.
@@ -29,10 +68,7 @@ async function resolveAssets(value, baseDir) {
     if (value && typeof value === 'object') {
         if (typeof value.$asset === 'string') {
             const filePath = path.resolve(baseDir, value.$asset);
-            const ext = path.extname(filePath).toLowerCase();
-            const mime = MIME_BY_EXT[ext] || 'application/octet-stream';
-            const bytes = await fs.readFile(filePath);
-            return `data:${mime};base64,${bytes.toString('base64')}`;
+            return encodeAssetDataUrl(filePath);
         }
         const entries = await Promise.all(
             Object.entries(value).map(async ([k, v]) => [k, await resolveAssets(v, baseDir)])
