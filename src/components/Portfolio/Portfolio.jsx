@@ -63,6 +63,7 @@ import pcgRoadCover1 from '../../assets/portfolio/PCGRoadTool/Cover1.png';
 import pcgDynamicPropsCover from '../../assets/portfolio/PCGDynamicPropsPlacement/Cover.png';
 import pcgSplineCover from '../../assets/portfolio/PCGSpline/Cover.png';
 import pcgFarmlandsCover from '../../assets/portfolio/PCGFarmlands/Cover.png';
+import vinesCover from '../../assets/portfolio/VinesToolHDA/Cover.png';
 
 import ProjectOverlay from './ProjectOverlay';
 
@@ -272,7 +273,7 @@ const projects = [
             {
                 id: "ht1",
                 title: "Procedural Vines HDA",
-                image: placeholderImg,
+                image: vinesCover,
                 description: "Houdini Digital Asset for generating procedural vines on static meshes.",
                 ndaId: "procedural-vines-hda"
             },
