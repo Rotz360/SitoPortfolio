@@ -64,6 +64,16 @@ import pcgDynamicPropsCover from '../../assets/portfolio/PCGDynamicPropsPlacemen
 import pcgSplineCover from '../../assets/portfolio/PCGSpline/Cover.png';
 import pcgFarmlandsCover from '../../assets/portfolio/PCGFarmlands/Cover.png';
 import vinesCover from '../../assets/portfolio/VinesToolHDA/Cover.png';
+import stoneBridgeCover from '../../assets/portfolio/StoneBridgeHDA/Cover.png';
+import stoneBridgeRef1 from '../../assets/portfolio/StoneBridgeHDA/Ref.JPG';
+import stoneBridgeRef2 from '../../assets/portfolio/StoneBridgeHDA/Ref2.png';
+import stoneBridgeHoudini1 from '../../assets/portfolio/StoneBridgeHDA/Houdini (1).png';
+import stoneBridgeHoudini2 from '../../assets/portfolio/StoneBridgeHDA/Houdini (2).png';
+import stoneBridgeHoudini3 from '../../assets/portfolio/StoneBridgeHDA/Houdini (3).png';
+import stoneBridgeHoudini4 from '../../assets/portfolio/StoneBridgeHDA/Houdini (4).png';
+import stoneBridgeImg1 from '../../assets/portfolio/StoneBridgeHDA/2026-12-24_16h26_27.png';
+import stoneBridgeImg2 from '../../assets/portfolio/StoneBridgeHDA/2026-12-24_16h26_44.png';
+import stoneBridgeImg3 from '../../assets/portfolio/StoneBridgeHDA/2026-12-24_16h47_10.png';
 
 import ProjectOverlay from './ProjectOverlay';
 
@@ -280,9 +290,28 @@ const projects = [
             {
                 id: "ht2",
                 title: "Procedural Stone Bridge HDA",
-                image: placeholderImg,
-                description: "HDA for generating stone bridge variations along a curve.",
-                detailedContent: [{ heading: "Stone Bridge HDA", text: "Breakdown of the Houdini Digital Asset for procedural stone bridge generation." }]
+                image: stoneBridgeCover,
+                videoUrl: "https://youtu.be/q1NTTDWCb7w",
+                description: "HDA for generating a procedural stone bridge along a curve.",
+                detailedContent: [
+                    {
+                        text: "The main reference for this bridge is a real bridge I found during a recent trip to China in the Guilin region.",
+                        gallery: [stoneBridgeRef1, stoneBridgeRef2]
+                    },
+                    {
+                        text: "To build this tool, I split the bridge into 3 main parts: the upper walkway, the stone walls, and the hole in the middle.\n\nTo build the walkway, I build the geometry from the main spline and orient the primitives based on the slope to set the orientation of the steps. Then, using noise, I move the mid part of the steps toward the center to simulate broken and collapsed stones.\n\nTo build the walls, I use a Lot Subdivision node on a surface generated from the space under the curve, then add various noise layers to give the bricks more variation.\n\nThe hole in the bridge is a simple boolean operation using a cylinder, and from that cylinder I reuse the side geometry by adding some loops, splitting it into individual pieces, and extruding them to achieve the bricks around the hole.",
+                        gallery: [
+                            stoneBridgeHoudini1,
+                            stoneBridgeHoudini2,
+                            stoneBridgeHoudini3,
+                            stoneBridgeHoudini4
+                        ]
+                    },
+                    {
+                        text: "Then I procedurally generate the UVs for each different piece and create Unreal material IDs to apply different materials and textures to achieve a similar look to the main reference.",
+                        gallery: [stoneBridgeImg1, stoneBridgeImg2, stoneBridgeImg3]
+                    }
+                ]
             },
             {
                 id: "ht3",
